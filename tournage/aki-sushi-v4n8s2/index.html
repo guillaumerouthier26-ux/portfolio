@@ -31,7 +31,7 @@
     h1{font-family:var(--font-titre);font-weight:500;font-size:clamp(36px,6vw,68px);line-height:1.02;letter-spacing:-.01em;transform:scaleX(.9);transform-origin:left center}
     h1 em,h2 em{font-style:italic;color:var(--accent)}
     .t-lead{margin-top:20px;max-width:58ch;font-size:16px;color:#3a3a3a}
-    .t-faits{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px}
+    .t-faits{list-style:none;margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:980px}
     .t-faits li{padding-top:14px;border-top:1px solid var(--trait);font-size:14px;color:#3a3a3a}
     .t-faits b{display:block;font-family:var(--font-titre);font-weight:500;font-size:26px;line-height:1.1;color:var(--accent);margin-bottom:2px}
 
@@ -65,7 +65,12 @@
     .t-plan p + p{margin-top:8px}
     .t-etiq{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
     .t-etiq li{padding:4px 11px;border-radius:99px;background:var(--accent-pale);font-size:12px;font-weight:600;color:#3a3a3a}
+    .t-fiche{margin-top:14px;display:grid;gap:0;max-width:60ch;font-size:14px}
+    .t-fiche div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--trait)}
+    .t-fiche dt{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);padding-top:2px}
+    .t-fiche dd{color:var(--ink);font-weight:500}
     .t-note{margin-top:10px;padding-left:12px;border-left:2px solid var(--accent);font-size:14px;color:#3a3a3a}
+    .t-note--haut{margin-top:18px;max-width:58ch;font-size:15px}
     .t-fait{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;border:1px solid rgba(0,0,0,.28);border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;user-select:none}
     .t-fait input{width:18px;height:18px;accent-color:var(--ink)}
     .t-plan.est-fait{background:transparent;opacity:.55}
@@ -94,6 +99,7 @@
       .t-plan--sans{grid-template-columns:minmax(0,1fr)}
       .t-fait{grid-column:1/-1;justify-content:center}
       .t-faits b{font-size:22px}
+      .t-faits{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
@@ -110,10 +116,12 @@
       <p class="t-k">Tournage du 1<sup>er</sup> décembre</p>
       <h1>Aki Sushi, <em>la Saint-Valentin.</em></h1>
       <p class="t-lead">Cinq scénarios à l'épicerie, tous sur le thème de la Saint-Valentin. Le premier fait alterner les quatre personas. Les quatre autres suivent chacun un seul persona dans sa propre histoire.</p>
+      <p class="t-note t-note--haut">Le logo n'est jamais un plan à part. Il arrive toujours sur le dernier plan, une fois que ce qui est à l'image est sorti du cadre.</p>
       <ul class="t-faits">
         <li><b>5</b>scénarios à filmer</li>
         <li><b>4</b>personas</li>
         <li><b>14 à 18&#8239;s</b>pour le scénario principal</li>
+        <li><b>10&#8239;s max</b>pour chaque scénario secondaire</li>
       </ul>
     </section>
 
@@ -124,6 +132,8 @@
       <a href="#s3">3 · Couple de femmes</a>
       <a href="#s4">4 · Amis de gars</a>
       <a href="#s5">5 · Parent et enfant</a>
+      <a href="#reels">Petits reels</a>
+      <a href="#studio">Jour 2 · Studio</a>
     </nav>
 
     <section class="t-sec" id="personas">
@@ -142,63 +152,87 @@
       <p class="t-resume">Les quatre personas alternent d'un plan à l'autre, de la prise des sushis jusqu'au sac. Durée visée&#8239;: 14 à 18 secondes.</p>
 
       <ol class="t-plans">
-        <li class="t-plan t-plan--sans" data-plan="s1-1">
+        <li class="t-plan t-plan--sans" data-plan="s1-p1">
           <div>
             <span class="t-plan-n">Plan 1</span>
             <h3>La prise des sushis</h3>
             <p>Vue de dessus sur quatre plats de sushis. Chaque persona vient chercher le sien. On ne voit que les bras, pour montrer le produit.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li><li>Avancée vers les plats</li><li>Les 4 personas</li></ul>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus, avancée vers les plats</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Diffuseur, lumière (optionnelle)</dd></div>
+              <div><dt>Personas</dt><dd>Les 4</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
-        <li class="t-plan t-plan--sans" data-plan="s1-2">
+        <li class="t-plan t-plan--sans" data-plan="s1-p2">
           <div>
             <span class="t-plan-n">Plan 2</span>
             <h3>POV «&#8239;je suis un panier&#8239;»</h3>
-            <p>La caméra est au fond du panier, en grand angle. On voit ce que la personne achète.</p>
+            <p>La caméra est au fond du panier. On voit ce que la personne achète.</p>
             <p class="t-note">Mettre un objet devant la caméra pour faire la transition.</p>
-            <ul class="t-etiq"><li>Grand angle</li><li>Persona 1</li></ul>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De l'intérieur du panier, vers le haut</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Personas</dt><dd>1 · Couple de femmes</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
-        <li class="t-plan t-plan--sans" data-plan="s1-3">
+        <li class="t-plan t-plan--sans" data-plan="s1-p3">
           <div>
-            <span class="t-plan-n">Plan 3</span>
+            <span class="t-plan-n">Plan 3 · ×&#8239;4</span>
             <h3>Le suivi de côté dans les allées</h3>
-            <p>On suit le plat de côté pendant que la personne traverse l'allée, avec d'autres objets dans les mains (des bières, par exemple). La caméra reste fixe par rapport au plat.</p>
-            <p>À faire avec les quatre personas, une allée chacun.</p>
-            <ul class="t-etiq"><li>Vue de côté</li><li>Fixe sur le plat</li><li>Les 4 personas</li></ul>
+            <p>On suit le plat de côté pendant que la personne avance, avec d'autres objets dans les mains (des bières, par exemple). La mise au point est sur le plat, pas sur la personne.</p>
+            <p>À la fin, la caméra passe à travers l'allée et on retrouve le persona suivant au bout de l'allée d'après. C'est la transition d'allée d'épicerie.</p>
+            <p class="t-note">À tourner quatre fois, une allée par persona.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de côté, en suivi</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Gimbal</dd></div>
+              <div><dt>Personas</dt><dd>Les 4, dans cet ordre&#8239;: 2, 3, 4, 1</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
-        <li class="t-plan t-plan--sans" data-plan="s1-4">
+        <li class="t-plan t-plan--sans" data-plan="s1-p4">
           <div>
             <span class="t-plan-n">Plan 4</span>
-            <h3>La transition d'allée d'épicerie</h3>
-            <p>Le passage d'une allée à l'autre fait changer de persona. Même cadrage, toujours fixe sur le plat.</p>
-            <ul class="t-etiq"><li>Vue de côté</li><li>Fixe sur le plat</li></ul>
+            <h3>À la caisse, vue de dessus</h3>
+            <p>Le produit avance sur le tapis roulant.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Équipement</dt><dd>Trépied</dd></div>
+              <div><dt>Personas</dt><dd>À confirmer&#8239;: couple de femmes, ou parent et enfant</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
-        <li class="t-plan t-plan--sans" data-plan="s1-5">
+        <li class="t-plan t-plan--sans" data-plan="s1-p5">
           <div>
             <span class="t-plan-n">Plan 5</span>
-            <h3>À la caisse, vue de dessus</h3>
-            <p>Le produit avance sur le tapis roulant. La caméra reste fixe par rapport au plat.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li><li>Fixe sur le plat</li><li>Persona 2</li></ul>
-          </div>
-          <label class="t-fait"><input type="checkbox">Tourné</label>
-        </li>
-        <li class="t-plan t-plan--sans" data-plan="s1-6">
-          <div>
-            <span class="t-plan-n">Plan 6</span>
             <h3>POV «&#8239;je suis un sac&#8239;»</h3>
-            <p>Vue de l'intérieur du sac. Quelqu'un vient déposer le plat, qui couvre la caméra. L'image va au noir, puis le logo.</p>
-            <ul class="t-etiq"><li>Intérieur du sac</li><li>Noir, puis logo</li><li>Persona 2</li></ul>
+            <p>La caméra est au fond du sac. Quelqu'un vient déposer le plat, qui couvre la caméra. L'image va au noir, puis le logo.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De l'intérieur du sac, vers le haut</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Équipement</dt><dd>Sac brun</dd></div>
+              <div><dt>Personas</dt><dd>À confirmer&#8239;: couple de femmes, ou parent et enfant</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
       </ol>
+
+      <h3 class="t-h3">À apporter</h3>
+      <ul class="t-liste">
+        <li>Objectifs&#8239;: le 18-50 et le grand angle 10-18.</li>
+        <li>Gimbal et trépied.</li>
+        <li>Diffuseur, et une lumière en option.</li>
+        <li>Un sac brun.</li>
+      </ul>
 
       <h3 class="t-h3">Qui passe à quel moment</h3>
       <table class="t-table">
@@ -210,8 +244,8 @@
           <tr><td>Allée 2</td><td>3 · Amis de gars</td></tr>
           <tr><td>Allée 3</td><td>4 · Gars de construction</td></tr>
           <tr><td>Allée 4</td><td>1 · Couple de femmes</td></tr>
-          <tr><td>Caisse</td><td>2 · Parent et enfant</td></tr>
-          <tr><td>Sac</td><td>2 · Parent et enfant</td></tr>
+          <tr><td>Caisse</td><td>À confirmer (1 ou 2)</td></tr>
+          <tr><td>Sac</td><td>À confirmer (1 ou 2)</td></tr>
         </tbody>
       </table>
 
@@ -231,7 +265,7 @@
     <!-- ══ SCÉNARIO 2 ══ -->
     <section class="t-sec" id="s2">
       <div class="t-sec-h"><h2>Scénario 2, <em>le gars de construction</em></h2><span class="t-compte" data-compte></span></div>
-      <p class="t-resume">Il cherche quoi apporter à sa blonde pour la Saint-Valentin. Petit panier à main, pas de chariot. Deux versions possibles.</p>
+      <p class="t-resume">Il cherche quoi apporter à sa blonde pour la Saint-Valentin. Petit panier à main, pas de chariot. Deux versions possibles. Durée&#8239;: 10 secondes maximum.</p>
 
       <p class="t-version"><b>Version A</b><span>Le panier qui se remplit</span></p>
       <ol class="t-plans">
@@ -239,8 +273,12 @@
           <div>
             <span class="t-plan-n">Plan 1</span>
             <h3>La prise des sushis, lui seul</h3>
-            <p>Vue de dessus, comme au scénario principal, mais avec lui seulement. Il prend ses sushis à l'entrée. Tous les scénarios commencent par ce plan.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li></ul>
+            <p>Même plan que la prise des sushis du scénario principal, avec le même matériel, mais avec lui seulement.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Diffuseur, lumière (optionnelle)</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -248,8 +286,13 @@
           <div>
             <span class="t-plan-n">Plan 2</span>
             <h3>On le suit dans les allées</h3>
-            <p>Caméra devant lui, en grand angle, pendant qu'il marche avec son panier à la main. Il prend des choses et cherche ce qu'il pourrait apporter à sa blonde.</p>
-            <ul class="t-etiq"><li>De face</li><li>Grand angle</li></ul>
+            <p>Caméra devant lui pendant qu'il marche avec son panier à la main. Il prend des choses et cherche ce qu'il pourrait apporter à sa blonde.</p>
+            <p class="t-note">La caméra reste accrochée à la personne, pas au panier.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De face, en suivi</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Équipement</dt><dd>Gimbal</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -257,17 +300,14 @@
           <div>
             <span class="t-plan-n">Plan 3</span>
             <h3>Le panier se remplit tout seul</h3>
-            <p>Il trouve quelque chose et dépose son panier. Vue de dessus&#8239;: des articles s'ajoutent comme par magie dans le panier (fleurs, chocolats).</p>
-            <ul class="t-etiq"><li>Vue de dessus</li><li>Fixe</li></ul>
-          </div>
-          <label class="t-fait"><input type="checkbox">Tourné</label>
-        </li>
-        <li class="t-plan t-plan--sans" data-plan="s2-a4">
-          <div>
-            <span class="t-plan-n">Plan 4</span>
-            <h3>Il reprend son panier, le logo arrive</h3>
-            <p>On reste sur la même vue de dessus. Il reprend son panier, il ne reste que le plancher. On y ajoute le logo Aki.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li><li>Plancher, puis logo</li></ul>
+            <p>Il vient déposer son panier au milieu du cadre. Des articles arrivent comme par magie dans le panier (fleurs, chocolats).</p>
+            <p>Sur le même plan, il vient reprendre son panier. Il ne reste que le plancher, et le logo Aki arrive.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus, fixe</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Trépied</dd></div>
+              <div><dt>Fin</dt><dd>Logo sur ce plan</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -279,17 +319,24 @@
           <div>
             <span class="t-plan-n">Plan 1</span>
             <h3>Les fleurs</h3>
-            <p>Il arrive à l'épicerie à la recherche d'un cadeau pour sa blonde. Plan fixe devant les fleurs&#8239;: il passe et prend directement un bouquet. On comprend que c'est la Saint-Valentin.</p>
-            <ul class="t-etiq"><li>Plan fixe</li></ul>
+            <p>Il arrive à l'épicerie à la recherche d'un cadeau pour sa blonde. Il passe devant le présentoir de fleurs et prend directement un bouquet. On comprend que c'est la Saint-Valentin.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Plan fixe, vers le présentoir de fleurs</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
         <li class="t-plan t-plan--sans" data-plan="s2-b2">
           <div>
             <span class="t-plan-n">Plan 2</span>
-            <h3>POV panier, il cherche autre chose</h3>
-            <p>Caméra au fond du panier pendant qu'il cherche un autre article pour sa blonde.</p>
-            <ul class="t-etiq"><li>POV panier</li><li>Grand angle</li></ul>
+            <h3>On le suit de face, il cherche autre chose</h3>
+            <p>On le suit depuis l'avant, comme dans la version A, pendant qu'il cherche un autre article pour sa blonde.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De face, en suivi</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Gimbal</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -297,35 +344,45 @@
           <div>
             <span class="t-plan-n">Plan 3</span>
             <h3>Il passe devant les sushis, puis revient</h3>
-            <p>Plan fixe devant le comptoir de sushis. Il passe vite devant, les remarque, puis revient sur ses pas pour les prendre. Sa décision est prise.</p>
-            <ul class="t-etiq"><li>Plan fixe</li></ul>
+            <p>Deuxième plan fixe, vers le comptoir de sushis. Il passe rapidement devant, puis revient sur ses pas, prend les sushis et repart.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Plan fixe, vers le comptoir de sushis</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
       </ol>
     </section>
 
-    <!-- ══ SCÉNARIOS 3 À 5 ══ -->
+    <!-- ══ SCÉNARIO 3 ══ -->
     <section class="t-sec" id="s3">
       <div class="t-sec-h"><h2>Scénario 3, <em>le couple de femmes</em></h2><span class="t-compte" data-compte></span></div>
-      <p class="t-resume">Le plus simple des cinq, et le plus proche du scénario principal. Panier à roulettes.</p>
+      <p class="t-resume">Le plus simple des cinq, et le plus proche du scénario principal. Panier à roulettes. Durée&#8239;: 10 secondes maximum.</p>
       <ol class="t-plans">
         <li class="t-plan t-plan--sans" data-plan="s3-1">
           <div>
             <span class="t-plan-n">Plan 1</span>
             <h3>La prise des sushis</h3>
-            <p>Vue de dessus sur les sushis, avec elles seulement.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li></ul>
+            <p>Vue de dessus sur les sushis, avec elles seulement. Même matériel que pour le scénario principal.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Diffuseur, lumière (optionnelle)</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
-        <li class="t-plan t-plan--sans" data-plan="s3-2">
+        <li class="t-plan t-plan--sans" data-plan="s1-p2">
           <div>
             <span class="t-plan-n">Plan 2</span>
             <h3>POV «&#8239;je suis un panier&#8239;»</h3>
-            <p>Caméra au fond du panier, en grand angle, comme au scénario principal. On les voit interagir entre elles, assez pour comprendre que c'est un couple.</p>
-            <p>Elles déposent dans le panier des articles qui rappellent la Saint-Valentin.</p>
-            <ul class="t-etiq"><li>POV panier</li><li>Grand angle</li></ul>
+            <p>On les voit interagir entre elles, assez pour comprendre que c'est un couple. Elles déposent dans le panier des articles qui rappellent la Saint-Valentin.</p>
+            <p class="t-note">Même prise que le plan 2 du scénario principal&#8239;: les deux se cochent ensemble.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De l'intérieur du panier, vers le haut</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -334,7 +391,12 @@
             <span class="t-plan-n">Plan 3</span>
             <h3>À la caisse, vue de dessus</h3>
             <p>On passe directement à la caisse. Le produit avance sur le tapis roulant.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li></ul>
+            <p class="t-note">À confirmer&#8239;: même prise que le scénario principal si c'est le couple qui passe à la caisse.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Équipement</dt><dd>Trépied</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -342,24 +404,35 @@
           <div>
             <span class="t-plan-n">Plan 4</span>
             <h3>POV «&#8239;je suis un sac&#8239;»</h3>
-            <p>Vue de l'intérieur du sac. Le plat vient couvrir la caméra.</p>
-            <ul class="t-etiq"><li>Intérieur du sac</li></ul>
+            <p>La caméra est au fond du sac. Le plat vient couvrir la caméra. L'image va au noir, puis le logo.</p>
+            <p class="t-note">À confirmer&#8239;: même prise que le scénario principal si c'est le couple qui est filmé pour le sac.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De l'intérieur du sac, vers le haut</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Équipement</dt><dd>Sac brun</dd></div>
+              <div><dt>Fin</dt><dd>Logo sur ce plan</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
       </ol>
     </section>
 
+    <!-- ══ SCÉNARIO 4 ══ -->
     <section class="t-sec" id="s4">
       <div class="t-sec-h"><h2>Scénario 4, <em>les amis de gars</em></h2><span class="t-compte" data-compte></span></div>
-      <p class="t-resume">Pas de panier, ils tiennent leurs achats dans leurs mains. Un seul des amis s'occupe des sushis.</p>
+      <p class="t-resume">Pas de panier, ils tiennent leurs achats dans leurs mains. Un seul des amis s'occupe des sushis. Durée&#8239;: 10 secondes maximum.</p>
       <ol class="t-plans">
         <li class="t-plan t-plan--sans" data-plan="s4-1">
           <div>
             <span class="t-plan-n">Plan 1</span>
             <h3>La prise des sushis</h3>
-            <p>Vue de dessus. Un seul ami vient chercher les sushis.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li></ul>
+            <p>Vue de dessus. Un seul ami vient chercher les sushis. Même matériel que pour le scénario principal.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Diffuseur, lumière (optionnelle)</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -367,8 +440,12 @@
           <div>
             <span class="t-plan-n">Plan 2</span>
             <h3>Il rejoint le groupe</h3>
-            <p>Il retrouve les autres, qui parlent ou font leurs affaires dans l'épicerie. Caméra devant eux, comme pour le gars de construction.</p>
-            <ul class="t-etiq"><li>De face</li><li>Grand angle</li></ul>
+            <p>Il retrouve les autres, qui parlent ou font leurs affaires dans l'épicerie. La caméra est devant eux.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De face</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Équipement</dt><dd>Gimbal</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -376,9 +453,13 @@
           <div>
             <span class="t-plan-n">Plan 3</span>
             <h3>Les allées d'épicerie</h3>
-            <p>La vue de côté d'une allée à l'autre.</p>
-            <p class="t-note">À chaque allée, ils ont quelques articles de plus dans les mains, pour montrer qu'ils ont fait leur épicerie.</p>
-            <ul class="t-etiq"><li>Vue de côté</li><li>Transition allée</li></ul>
+            <p>Même plan que le suivi de côté du scénario principal, mais sans changer de persona d'une allée à l'autre.</p>
+            <p class="t-note">À chaque allée, ils ont un article de plus dans les mains.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de côté, en suivi</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Gimbal</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -386,33 +467,33 @@
           <div>
             <span class="t-plan-n">Plan 4</span>
             <h3>Le libre-service, vue de dessus</h3>
-            <p>Un plan rapide. Même angle que la caisse, mais sans tapis roulant&#8239;: ce sont leurs mains qui passent les articles au-dessus du lecteur.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li><li>Rapide</li></ul>
-          </div>
-          <label class="t-fait"><input type="checkbox">Tourné</label>
-        </li>
-        <li class="t-plan t-plan--sans" data-plan="s4-5">
-          <div>
-            <span class="t-plan-n">Plan 5</span>
-            <h3>Le logo Aki</h3>
-            <p>On termine sur le logo.</p>
-            <ul class="t-etiq"><li>Logo</li></ul>
+            <p>Même angle que la caisse, mais sans tapis roulant&#8239;: leurs mains passent les articles au-dessus du lecteur. On voit seulement le plat de sushis, le dernier article à passer.</p>
+            <p>Sur le même plan, ils s'en vont et le logo Aki arrive.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus</dd></div>
+              <div><dt>Fin</dt><dd>Logo sur ce plan</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
       </ol>
     </section>
 
+    <!-- ══ SCÉNARIO 5 ══ -->
     <section class="t-sec" id="s5">
       <div class="t-sec-h"><h2>Scénario 5, <em>le parent et son enfant</em></h2><span class="t-compte" data-compte></span></div>
-      <p class="t-resume">Panier à roulettes. Deux choix restent à faire sur place&#8239;: qui apporte l'article de Saint-Valentin, et quelle caisse on filme.</p>
+      <p class="t-resume">Panier à roulettes. Deux choix restent à faire sur place&#8239;: qui apporte l'article de Saint-Valentin, et quelle caisse on filme. Durée&#8239;: 10 secondes maximum.</p>
       <ol class="t-plans">
         <li class="t-plan t-plan--sans" data-plan="s5-1">
           <div>
             <span class="t-plan-n">Plan 1</span>
             <h3>La prise des sushis</h3>
-            <p>Vue de dessus sur les sushis.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li></ul>
+            <p>Vue de dessus sur les sushis. Même matériel que pour le scénario principal.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus</dd></div>
+              <div><dt>Objectif</dt><dd>18-50</dd></div>
+              <div><dt>Équipement</dt><dd>Diffuseur, lumière (optionnelle)</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -420,8 +501,11 @@
           <div>
             <span class="t-plan-n">Plan 2</span>
             <h3>POV «&#8239;je suis un panier&#8239;»</h3>
-            <p>Caméra au fond du panier, comme pour le couple, mais pour montrer l'interaction entre le parent et l'enfant.</p>
-            <ul class="t-etiq"><li>POV panier</li><li>Grand angle</li></ul>
+            <p>Comme pour le couple, mais pour montrer l'interaction entre le parent et l'enfant.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De l'intérieur du panier, vers le haut</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -431,7 +515,10 @@
             <h3>L'article de Saint-Valentin</h3>
             <p><b>Option 1.</b> L'enfant rapporte un article de Saint-Valentin, des chocolats en cœur par exemple.</p>
             <p><b>Option 2.</b> La mère apporte un article de Saint-Valentin pour son enfant.</p>
-            <ul class="t-etiq"><li>2 options</li></ul>
+            <dl class="t-fiche">
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Choix</dt><dd>2 options, à décider sur place</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -441,7 +528,12 @@
             <h3>La caisse, vue de dessus</h3>
             <p><b>Option 1.</b> Au libre-service, l'enfant se pratique à passer l'article au lecteur.</p>
             <p><b>Option 2.</b> La caisse habituelle, avec le tapis roulant.</p>
-            <ul class="t-etiq"><li>Vue de dessus</li><li>2 options</li></ul>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Vue de dessus</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18 (probable)</dd></div>
+              <div><dt>Équipement</dt><dd>Trépied</dd></div>
+              <div><dt>Choix</dt><dd>2 options, à décider sur place</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
@@ -449,12 +541,117 @@
           <div>
             <span class="t-plan-n">Plan 5</span>
             <h3>POV «&#8239;je suis un sac&#8239;»</h3>
-            <p>Un sac brun, la caméra au fond, comme au scénario principal. C'est l'enfant qui vient déposer le plat dans le sac.</p>
-            <ul class="t-etiq"><li>Intérieur du sac</li><li>Sac brun</li></ul>
+            <p>La caméra est au fond d'un sac brun, comme au scénario principal. C'est l'enfant qui vient déposer le plat dans le sac. L'image va au noir, puis le logo.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>De l'intérieur du sac, vers le haut</dd></div>
+              <div><dt>Objectif</dt><dd>Grand angle, 10-18</dd></div>
+              <div><dt>Équipement</dt><dd>Sac brun</dd></div>
+              <div><dt>Fin</dt><dd>Logo sur ce plan</dd></div>
+            </dl>
           </div>
           <label class="t-fait"><input type="checkbox">Tourné</label>
         </li>
       </ol>
+    </section>
+
+    <!-- ══ SI ON A DU TEMPS ══ -->
+    <section class="t-sec" id="reels">
+      <div class="t-sec-h"><h2>Si on a du temps, <em>des petits reels</em></h2></div>
+      <p class="t-resume">Des reels d'environ 5 secondes, pour faire du contenu en plus des cinq scénarios.</p>
+      <ol class="t-plans" id="liste-reels">
+        <li class="t-plan t-plan--sans" data-plan="reel-1">
+          <div>
+            <span class="t-plan-n">Reel 1</span>
+            <h3>Deux personnes, un même plat</h3>
+            <p>Deux personnes pigent dans le même plat, puis trempent leur morceau dans la sauce soya ou dans la sauce Fuji.</p>
+          </div>
+          <label class="t-fait"><input type="checkbox">Tourné</label>
+        </li>
+        <li class="t-plan t-plan--sans" data-plan="reel-2">
+          <div>
+            <span class="t-plan-n">Reel 2</span>
+            <h3>Trois sushis sur l'objectif</h3>
+            <p>Trois sushis sont posés sur l'objectif. Chaque ami en prend un à son tour et le mange.</p>
+            <dl class="t-fiche">
+              <div><dt>Angle</dt><dd>Caméra vers le haut, les sushis sur l'objectif</dd></div>
+              <div><dt>Personas</dt><dd>3 · Amis de gars</dd></div>
+            </dl>
+          </div>
+          <label class="t-fait"><input type="checkbox">Tourné</label>
+        </li>
+      </ol>
+      <p class="t-avenir" style="margin-top:14px">D'autres reels à venir.</p>
+    </section>
+
+    <!-- ══ JOURNÉE 2, EN STUDIO ══ -->
+    <section class="t-sec" id="studio">
+      <div class="t-sec-h"><h2>Journée 2, <em>les reels en studio</em></h2></div>
+      <p class="t-resume">Des reels à tourner en studio, lors de la deuxième journée.</p>
+      <ol class="t-plans">
+        <li class="t-plan t-plan--sans" data-plan="studio-1">
+          <div>
+            <span class="t-plan-n">Reel studio 1</span>
+            <h3>Le cœur de sushis, en stop motion</h3>
+            <p>Sur un fond rouge, des sushis se déplacent en stop motion. On part d'un seul sushi. D'autres s'ajoutent, jusqu'à former un cœur.</p>
+            <p>Pour finir, les sushis entrent dans le plat de la Saint-Valentin.</p>
+            <dl class="t-fiche">
+              <div><dt>Technique</dt><dd>Stop motion</dd></div>
+              <div><dt>Ton</dt><dd>Satisfaisant</dd></div>
+            </dl>
+          </div>
+          <label class="t-fait"><input type="checkbox">Tourné</label>
+        </li>
+        <li class="t-plan t-plan--sans" data-plan="studio-2">
+          <div>
+            <span class="t-plan-n">Reel studio 2</span>
+            <h3>Le vol</h3>
+            <p>Des baguettes s'avancent vers le dernier morceau. Une autre paire le pique juste avant.</p>
+            <dl class="t-fiche">
+              <div><dt>Ton</dt><dd>Drôle</dd></div>
+              <div><dt>Fin</dt><dd>Logo sur le plat vide</dd></div>
+            </dl>
+          </div>
+          <label class="t-fait"><input type="checkbox">Tourné</label>
+        </li>
+        <li class="t-plan t-plan--sans" data-plan="studio-3">
+          <div>
+            <span class="t-plan-n">Reel studio 3</span>
+            <h3>Mieux que des chocolats</h3>
+            <p>Une main pousse une boîte de chocolats en cœur hors du cadre et glisse le plat à sa place.</p>
+            <dl class="t-fiche">
+              <div><dt>Ton</dt><dd>Drôle</dd></div>
+              <div><dt>Fin</dt><dd>Logo en surimpression</dd></div>
+            </dl>
+          </div>
+          <label class="t-fait"><input type="checkbox">Tourné</label>
+        </li>
+        <li class="t-plan t-plan--sans" data-plan="studio-4">
+          <div>
+            <span class="t-plan-n">Reel studio 4</span>
+            <h3>Le dernier morceau</h3>
+            <p>Une paire de baguettes pousse le dernier sushi vers l'autre, qui le repousse.</p>
+            <dl class="t-fiche">
+              <div><dt>Ton</dt><dd>Tendre</dd></div>
+              <div><dt>Fin</dt><dd>Boucle</dd></div>
+            </dl>
+          </div>
+          <label class="t-fait"><input type="checkbox">Tourné</label>
+        </li>
+        <li class="t-plan t-plan--sans" data-plan="studio-5">
+          <div>
+            <span class="t-plan-n">Reel studio 5</span>
+            <h3>Le plat qui se vide</h3>
+            <p>Deux paires de baguettes alternent et vident le plat, un morceau à la fois.</p>
+            <dl class="t-fiche">
+              <div><dt>Technique</dt><dd>Stop motion</dd></div>
+              <div><dt>Ton</dt><dd>Satisfaisant</dd></div>
+              <div><dt>Fin</dt><dd>Logo sur le plat vide</dd></div>
+            </dl>
+          </div>
+          <label class="t-fait"><input type="checkbox">Tourné</label>
+        </li>
+      </ol>
+      <p class="t-avenir" style="margin-top:14px">D'autres reels à venir.</p>
     </section>
   </main>
 
@@ -476,8 +673,11 @@
         boite.checked = !!etat[plan.dataset.plan];
         plan.classList.toggle('est-fait', boite.checked);
         boite.addEventListener('change', function () {
-          plan.classList.toggle('est-fait', boite.checked);
           etat[plan.dataset.plan] = boite.checked;
+          document.querySelectorAll('.t-plan[data-plan="' + plan.dataset.plan + '"]').forEach(function (p) {
+            p.querySelector('input').checked = boite.checked;
+            p.classList.toggle('est-fait', boite.checked);
+          });
           try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {}
           compter();
         });
