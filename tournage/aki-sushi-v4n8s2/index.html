@@ -44,6 +44,17 @@
     .t-sec{padding:clamp(32px,5vw,64px) var(--mx) 0;scroll-margin-top:60px}
     .t-sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--trait)}
     h2{font-family:var(--font-titre);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1.1;transform:scaleX(.9);transform-origin:left center}
+    /* section repliable : tout l'en-tête se clique, le chevron tourne */
+    .t-sec.est-pliable > .t-sec-h{cursor:pointer;flex-wrap:nowrap;align-items:center}
+    .t-sec.est-pliable > .t-sec-h h2{flex:1;min-width:0}
+    .t-sec.est-pliable > .t-sec-h .t-compte{white-space:nowrap}
+    .t-pli{flex:none;width:44px;height:44px;margin:-8px -10px -8px 0;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+    .t-pli::before{content:"";width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(2px) rotate(-135deg);transition:transform .25s ease}
+    .t-sec.est-pliee .t-pli::before{transform:translateY(-3px) rotate(45deg)}
+    .t-sec.est-pliee > .t-sec-h{margin-bottom:0}
+    .t-sec.est-pliee > .t-corps{display:none}
+    @media(max-width:600px){.t-sec.est-pliable > .t-sec-h .t-compte{display:none}}
+    @media(prefers-reduced-motion:reduce){.t-pli::before{transition:none}}
     .t-compte{font-size:13px;color:var(--gris)}
     .t-resume{max-width:62ch;font-size:15px;color:#3a3a3a;margin-bottom:24px}
 
@@ -85,6 +96,13 @@
     .t-liste li{padding-left:18px;position:relative}
     .t-liste li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
+    /* accessoires à préparer, à cocher */
+    .t-prep-bloc{max-width:980px;margin-bottom:24px;padding:18px;border:1px solid var(--trait);border-radius:18px;background:#fff}
+    .t-prep-bloc h3{font-size:15px;font-weight:600;margin-bottom:8px}
+    .t-prep-bloc ul{list-style:none}
+    .t-prep-bloc label{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0;border-top:1px solid var(--trait);font-size:15px;color:#3a3a3a;cursor:pointer}
+    .t-prep-bloc input{width:18px;height:18px;margin-top:3px;accent-color:var(--ink)}
+    .t-prep-bloc input:checked + span{text-decoration:line-through;opacity:.5}
     .t-version{margin:34px 0 14px;display:flex;align-items:baseline;gap:12px}
     .t-version:first-of-type{margin-top:0}
     .t-version b{font-family:var(--font-titre);font-weight:500;font-size:24px}
@@ -150,6 +168,18 @@
     <section class="t-sec" id="s1">
       <div class="t-sec-h"><h2>Scénario 1, <em>le principal</em></h2><span class="t-compte" data-compte></span></div>
       <p class="t-resume">Les quatre personas alternent d'un plan à l'autre, de la prise des sushis jusqu'au sac. Durée visée&#8239;: 14 à 18 secondes.</p>
+      <div class="t-prep-bloc">
+        <h3>À préparer avant l'arrivée des figurants</h3>
+      <ul>
+        <li><label><input type="checkbox" data-cle="prep-s1-1"><span>Quatre plats de sushis, un par persona</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s1-2"><span>Deux paniers à roulettes (couple de femmes, parent et enfant)</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s1-3"><span>Un panier à main (gars de construction)</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s1-4"><span>Des articles à tenir dans les mains pour les amis de gars (des bières, par exemple)</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s1-5"><span>Des articles à mettre dans le panier pour le POV panier</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s1-6"><span>Un objet à passer devant la caméra, pour la transition du POV panier</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s1-7"><span>Un sac brun</span></label></li>
+      </ul>
+      </div>
 
       <ol class="t-plans">
         <li class="t-plan t-plan--sans" data-plan="s1-p1">
@@ -266,6 +296,15 @@
     <section class="t-sec" id="s2">
       <div class="t-sec-h"><h2>Scénario 2, <em>le gars de construction</em></h2><span class="t-compte" data-compte></span></div>
       <p class="t-resume">Il cherche quoi apporter à sa blonde pour la Saint-Valentin. Petit panier à main, pas de chariot. Deux versions possibles. Durée&#8239;: 10 secondes maximum.</p>
+      <div class="t-prep-bloc">
+        <h3>À préparer avant l'arrivée des figurants</h3>
+      <ul>
+        <li><label><input type="checkbox" data-cle="prep-s2-1"><span>Un plat de sushis</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s2-2"><span>Un panier à main</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s2-3"><span>Version A&#8239;: les articles qui apparaissent dans le panier (fleurs, chocolats)</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s2-4"><span>Version B&#8239;: un bouquet de fleurs au présentoir</span></label></li>
+      </ul>
+      </div>
 
       <p class="t-version"><b>Version A</b><span>Le panier qui se remplit</span></p>
       <ol class="t-plans">
@@ -359,6 +398,15 @@
     <section class="t-sec" id="s3">
       <div class="t-sec-h"><h2>Scénario 3, <em>le couple de femmes</em></h2><span class="t-compte" data-compte></span></div>
       <p class="t-resume">Le plus simple des cinq, et le plus proche du scénario principal. Panier à roulettes. Durée&#8239;: 10 secondes maximum.</p>
+      <div class="t-prep-bloc">
+        <h3>À préparer avant l'arrivée des figurants</h3>
+      <ul>
+        <li><label><input type="checkbox" data-cle="prep-s3-1"><span>Un plat de sushis</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s3-2"><span>Un panier à roulettes</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s3-3"><span>Des articles qui rappellent la Saint-Valentin, à déposer dans le panier</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s3-4"><span>Un sac brun</span></label></li>
+      </ul>
+      </div>
       <ol class="t-plans">
         <li class="t-plan t-plan--sans" data-plan="s3-1">
           <div>
@@ -422,6 +470,13 @@
     <section class="t-sec" id="s4">
       <div class="t-sec-h"><h2>Scénario 4, <em>les amis de gars</em></h2><span class="t-compte" data-compte></span></div>
       <p class="t-resume">Pas de panier, ils tiennent leurs achats dans leurs mains. Un seul des amis s'occupe des sushis. Durée&#8239;: 10 secondes maximum.</p>
+      <div class="t-prep-bloc">
+        <h3>À préparer avant l'arrivée des figurants</h3>
+      <ul>
+        <li><label><input type="checkbox" data-cle="prep-s4-1"><span>Un plat de sushis</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s4-2"><span>Des articles à tenir dans les mains, un de plus à chaque allée</span></label></li>
+      </ul>
+      </div>
       <ol class="t-plans">
         <li class="t-plan t-plan--sans" data-plan="s4-1">
           <div>
@@ -483,6 +538,15 @@
     <section class="t-sec" id="s5">
       <div class="t-sec-h"><h2>Scénario 5, <em>le parent et son enfant</em></h2><span class="t-compte" data-compte></span></div>
       <p class="t-resume">Panier à roulettes. Deux choix restent à faire sur place&#8239;: qui apporte l'article de Saint-Valentin, et quelle caisse on filme. Durée&#8239;: 10 secondes maximum.</p>
+      <div class="t-prep-bloc">
+        <h3>À préparer avant l'arrivée des figurants</h3>
+      <ul>
+        <li><label><input type="checkbox" data-cle="prep-s5-1"><span>Un plat de sushis</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s5-2"><span>Un panier à roulettes</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s5-3"><span>Un article de Saint-Valentin (des chocolats en cœur, par exemple)</span></label></li>
+        <li><label><input type="checkbox" data-cle="prep-s5-4"><span>Un sac brun</span></label></li>
+      </ul>
+      </div>
       <ol class="t-plans">
         <li class="t-plan t-plan--sans" data-plan="s5-1">
           <div>
@@ -683,6 +747,51 @@
         });
       });
       compter();
+      // sections repliables (scénarios et reels) : on enveloppe le contenu sous l'en-tête
+      document.querySelectorAll('.t-sec').forEach(function (sec) {
+        if (sec.id === 'personas') return;
+        var tete = sec.querySelector('.t-sec-h');
+        var corps = document.createElement('div');
+        corps.className = 't-corps';
+        corps.id = 'corps-' + sec.id;
+        while (tete.nextSibling) corps.appendChild(tete.nextSibling);
+        sec.appendChild(corps);
+        var bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.className = 't-pli';
+        bouton.setAttribute('aria-controls', corps.id);
+        tete.appendChild(bouton);
+        sec.classList.add('est-pliable');
+        function regler(pliee, garder) {
+          sec.classList.toggle('est-pliee', pliee);
+          bouton.setAttribute('aria-expanded', String(!pliee));
+          bouton.setAttribute('aria-label', (pliee ? 'Ouvrir : ' : 'Replier : ') + tete.querySelector('h2').textContent);
+          if (garder) {
+            etat['pli-' + sec.id] = pliee;
+            try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {}
+          }
+        }
+        // repliée par défaut ; ouverte si on l'a ouverte, ou si le lien de la page pointe dessus
+        regler(etat['pli-' + sec.id] !== false && window.location.hash !== '#' + sec.id, false);
+        tete.addEventListener('click', function () { regler(!sec.classList.contains('est-pliee'), true); });
+        sec.ouvrir = function () { if (sec.classList.contains('est-pliee')) regler(false, true); };
+      });
+      // un raccourci du haut ouvre la section visée si elle est repliée
+      document.querySelectorAll('.t-nav a').forEach(function (lien) {
+        lien.addEventListener('click', function () {
+          var sec = document.querySelector(lien.getAttribute('href'));
+          if (sec && sec.ouvrir) sec.ouvrir();
+        });
+      });
+
+      // accessoires à préparer : même mémoire que les plans
+      document.querySelectorAll('.t-prep-bloc input').forEach(function (boite) {
+        boite.checked = !!etat[boite.dataset.cle];
+        boite.addEventListener('change', function () {
+          etat[boite.dataset.cle] = boite.checked;
+          try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {}
+        });
+      });
     })();
 
     /* Défilement doux à la molette, comme sur le portfolio (même douceur : 0.1).
