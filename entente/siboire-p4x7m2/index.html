@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Entente · Siboire · Guillaume Routhier</title>
+  <!-- Page privée : hors des moteurs de recherche, accessible seulement par son lien -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#faf8f3; --ink:#141414; --gris:#5c5c5c; --trait:rgba(0,0,0,.12); --accent:#7d6a4f; --accent-pale:#f1ebe0; --erreur:#a3271c;
+      --font:'Montserrat',system-ui,-apple-system,sans-serif; --font-titre:'Lora',Georgia,serif;
+      --mx:clamp(20px,5vw,80px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--cream)}
+    body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:calc(env(safe-area-inset-bottom) + 80px)}
+    button,input,textarea,select{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    [hidden]{display:none !important}
+
+    .e-top{padding:22px var(--mx);border-bottom:1px solid var(--trait);display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .e-nom{font-size:12pt;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+    .e-k{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+
+    .e-page{max-width:calc(820px + 2 * var(--mx));padding:0 var(--mx)}
+    .e-intro{padding:clamp(40px,7vw,90px) 0 clamp(8px,2vw,20px)}
+    .e-intro .e-k{margin-bottom:14px}
+    h1{font-family:var(--font-titre);font-weight:500;font-size:clamp(36px,6vw,68px);line-height:1.02;letter-spacing:-.01em;transform:scaleX(.9);transform-origin:left center}
+    h1 em,h2 em{font-style:italic;color:var(--accent)}
+    .e-lead{margin-top:20px;max-width:58ch;font-size:16px;color:#3a3a3a}
+    .e-parties{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .e-parties div{padding:18px;border-radius:16px;background:var(--accent-pale);font-size:14px;color:#3a3a3a}
+    .e-parties b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin:4px 0 2px}
+
+    .e-sec{padding-top:clamp(32px,5vw,56px)}
+    h2{font-family:var(--font-titre);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.15;transform:scaleX(.9);transform-origin:left center;padding-bottom:12px;border-bottom:1px solid var(--trait);margin-bottom:16px}
+    .e-sec p{font-size:15px;color:#3a3a3a;max-width:66ch}
+    .e-sec p + p{margin-top:10px}
+    .e-liste{list-style:none;display:grid;gap:8px;max-width:66ch;font-size:15px;color:#3a3a3a}
+    .e-liste li{padding-left:18px;position:relative}
+    .e-liste li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+    .e-liste + p,.e-sec p + .e-liste{margin-top:12px}
+    .e-seances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .e-seance{padding:18px;border:1px solid var(--trait);border-radius:16px;background:#fff}
+    .e-seance b{display:block;font-size:16px;font-weight:600;margin:4px 0 8px}
+    .e-seance .e-liste{font-size:14px}
+
+    .e-table{width:100%;max-width:520px;border-collapse:collapse;font-size:15px}
+    .e-table td{padding:10px 0;border-bottom:1px solid var(--trait)}
+    .e-table td:last-child{text-align:right;white-space:nowrap;font-weight:500}
+    .e-total{margin-top:18px;padding:20px 22px;border-radius:16px;background:var(--accent-pale);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;max-width:520px}
+    .e-total b{font-family:var(--font-titre);font-weight:500;font-size:34px;line-height:1;white-space:nowrap}
+    .e-total span{font-size:14px;color:#3a3a3a}
+
+    /* formulaire */
+    .e-champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+    .e-champ{display:grid;gap:6px;align-content:start}
+    .e-champ--large{grid-column:1/-1}
+    .e-champ label,.e-champ legend{font-size:14px;font-weight:600}
+    .e-aide{font-size:13px;color:var(--gris)}
+    .e-champ input[type=text],.e-champ input[type=email],.e-champ textarea,.e-champ select{width:100%;min-height:48px;border:1px solid rgba(0,0,0,.28);border-radius:12px;background:#fff;padding:12px 14px;font-size:16px;line-height:1.4}
+    .e-champ textarea{min-height:96px;resize:vertical}
+    .e-champ input:focus,.e-champ textarea:focus,.e-champ select:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+    .e-champ [aria-invalid=true]{border-color:var(--erreur)}
+    fieldset.e-champ{border:0}
+    .e-choix{display:flex;flex-wrap:wrap;gap:8px}
+    .e-choix label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:1px solid rgba(0,0,0,.28);border-radius:99px;background:#fff;font-size:14px;font-weight:500;cursor:pointer}
+    .e-choix input{width:18px;height:18px;accent-color:var(--ink)}
+    .e-err{font-size:13px;font-weight:600;color:var(--erreur)}
+
+    .e-signature{margin-top:8px;padding:clamp(20px,3vw,30px);border:1px solid var(--trait);border-radius:18px;background:#fff}
+    .e-accord{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;margin-top:20px;font-size:15px;cursor:pointer}
+    .e-accord input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink)}
+    .e-actions{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+    .e-btn{min-height:52px;padding:0 28px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
+    .e-btn:hover{background:#333}
+    .e-btn:disabled{opacity:.6;cursor:default}
+    .e-btn--clair{background:transparent;color:var(--ink)}
+    .e-btn--clair:hover{background:var(--ink);color:#fff}
+    .e-date{font-size:14px;color:var(--gris)}
+    .e-alerte{margin-top:18px;padding:16px 18px;border-radius:14px;background:var(--accent-pale);font-size:14px}
+    .e-alerte .e-actions{margin-top:12px}
+
+    .e-merci{margin-top:clamp(32px,5vw,56px);padding:clamp(22px,3vw,34px);border-radius:18px;background:var(--accent-pale)}
+    .e-merci h2{border:0;padding:0;margin-bottom:8px}
+    .e-merci p{font-size:15px;color:#3a3a3a;max-width:60ch}
+
+    @media(max-width:680px){
+      .e-parties,.e-seances,.e-champs{grid-template-columns:1fr}
+    }
+    @media print{
+      .e-top,.e-actions,.e-alerte{display:none !important}
+      body{padding:0;background:#fff}
+      html{background:#fff}
+      .e-sec{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="e-top">
+    <a class="e-nom" href="/">Guillaume Routhier</a>
+    <span class="e-k">Entente</span>
+  </header>
+
+  <main class="e-page">
+    <section class="e-intro">
+      <p class="e-k">À lire et à signer</p>
+      <h1>Siboire, <em>notre entente.</em></h1>
+      <p class="e-lead">Voici, par écrit, ce dont nous avons convenu pour les photos de décembre. Lisez le tout, remplissez les quelques informations qu'il me manque, puis signez au bas de la page.</p>
+      <div class="e-parties" data-clause="Les parties">
+        <div><span class="e-k">Le créateur de contenu</span><b>Guillaume Routhier</b>info@guillaumerouthier.ca</div>
+        <div><span class="e-k">Le client</span><b>Siboire</b>Succursale Saint-Vallier, Québec. Personne-ressource&#8239;: Rosalie.</div>
+      </div>
+    </section>
+
+    <section class="e-sec" data-clause="1. Le mandat">
+      <h2>1. <em>Le mandat</em></h2>
+      <ul class="e-liste">
+        <li>De 40 à 50 photos retouchées. L'objectif est de 50.</li>
+        <li>De la photo seulement, pas de vidéo.</li>
+        <li>Les photos de la séance 1 sont propres à la succursale Saint-Vallier. Celles de la séance 2 sont utilisables pour tout le Siboire.</li>
+        <li>Je fais la sélection des meilleures photos.</li>
+      </ul>
+    </section>
+
+    <section class="e-sec" data-clause="2. Les deux séances">
+      <h2>2. <em>Les deux séances</em></h2>
+      <div class="e-seances">
+        <div class="e-seance">
+          <span class="e-k">Séance 1</span>
+          <b>Lundi 7 décembre 2026, en fin de journée</b>
+          <ul class="e-liste">
+            <li>L'extérieur du pub seulement, de soir, l'enseigne allumée, avec la neige au sol.</li>
+            <li>Des photos propres à la succursale Saint-Vallier.</li>
+          </ul>
+        </div>
+        <div class="e-seance">
+          <span class="e-k">Séance 2</span>
+          <b>Mercredi 9 décembre 2026, en fin de journée</b>
+          <ul class="e-liste">
+            <li>Première partie&#8239;: la suite de la séance 1, dans le même style, mais à l'intérieur. Le pub est ouvert, avec des clients sur place.</li>
+            <li>Deuxième partie&#8239;: la campagne sans alcool de janvier.</li>
+            <li>Des photos utilisables pour tout le Siboire&#8239;: rien qui identifie la succursale Saint-Vallier.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="e-sec" data-clause="3. La campagne sans alcool de janvier">
+      <h2>3. <em>La campagne sans alcool de janvier</em></h2>
+      <ul class="e-liste">
+        <li>Thème&#8239;: la discipline. Le message&#8239;: pas besoin d'une résolution pour ne pas boire d'alcool.</li>
+        <li>Un mélange de consommations avec et sans alcool, selon le besoin de chacun, sans pression.</li>
+        <li>Une mise en scène décontractée (idée&#8239;: une partie de cartes).</li>
+        <li>La direction artistique est assurée par Rosalie, à partir de son moodboard.</li>
+        <li>Je recrute les cinq personnes qui apparaissent sur les photos. Ce sont des adultes, et chacune signe une autorisation de droit à l'image.</li>
+      </ul>
+    </section>
+
+    <section class="e-sec" data-clause="4. Ce que le Siboire fournit">
+      <h2>4. <em>Ce que le Siboire fournit</em></h2>
+      <ul class="e-liste">
+        <li>Le moodboard et la liste des produits à photographier, idéalement d'ici le vendredi 4 décembre.</li>
+        <li>Les consommations de la campagne, préparées par le bar.</li>
+        <li>La nourriture et les consommations des cinq personnes recrutées, en guise de rémunération.</li>
+        <li>Un endroit dans le pub pour photographier la campagne pendant les heures d'ouverture.</li>
+      </ul>
+    </section>
+
+    <section class="e-sec" data-clause="5. La livraison et les retouches">
+      <h2>5. <em>La livraison et les retouches</em></h2>
+      <ul class="e-liste">
+        <li>Je fais la sélection dans les deux jours ouvrables qui suivent la séance 2.</li>
+        <li>Les photos retouchées sont livrées de 3 à 5 jours ouvrables après la sélection.</li>
+        <li>Seules les photos retouchées sont livrées. Les fichiers originaux, non retouchés, ne font pas partie de la livraison.</li>
+        <li>Deux rondes de retouches sont incluses. Une ronde, c'est une liste de demandes d'ajustement (lumière, couleur, recadrage) envoyée en une seule fois.</li>
+      </ul>
+    </section>
+
+    <section class="e-sec" data-clause="6. L'utilisation et la propriété des photos">
+      <h2>6. <em>L'utilisation et la propriété des photos</em></h2>
+      <ul class="e-liste">
+        <li>Je demeure l'auteur des photos et le titulaire des droits d'auteur.</li>
+        <li>Le Siboire obtient le droit d'utiliser les photos livrées sur ses réseaux sociaux, en publication organique, sans limite de durée.</li>
+        <li>Toute autre utilisation, la publicité payante ou l'imprimé par exemple, est à convenir ensemble au préalable.</li>
+        <li>Les photos ne peuvent pas être revendues ni cédées à un tiers.</li>
+        <li>Je peux montrer les photos dans mon portfolio et sur mes propres réseaux.</li>
+      </ul>
+    </section>
+
+    <section class="e-sec" data-clause="7. Le prix et le paiement">
+      <h2>7. <em>Le prix et le paiement</em></h2>
+      <div class="e-total"><span>Prix du projet, taxes en sus</span><b>1&#8239;250&#8239;$</b></div>
+      <p style="margin-top:18px">Ce prix comprend tout&#8239;:</p>
+      <ul class="e-liste">
+        <li>les deux séances de photo, le 7 et le 9 décembre&#8239;;</li>
+        <li>de 40 à 50 photos retouchées&#8239;;</li>
+        <li>le recrutement des cinq personnes et la mise en scène de la campagne&#8239;;</li>
+        <li>deux rondes de retouches.</li>
+      </ul>
+      <p style="margin-top:18px">Au besoin, en supplément&#8239;:</p>
+      <ul class="e-liste">
+        <li>chaque photo retouchée au-delà de 50&#8239;: 10&#8239;$&#8239;;</li>
+        <li>chaque ronde de retouches au-delà des deux incluses&#8239;: 75&#8239;$.</li>
+      </ul>
+      <p style="margin-top:18px">Une seule facture est envoyée à la livraison des photos. Elle est payable dans les 15 jours.</p>
+    </section>
+
+    <section class="e-sec" data-clause="8. L'annulation et le report">
+      <h2>8. <em>L'annulation et le report</em></h2>
+      <ul class="e-liste">
+        <li>Une séance peut être reportée sans frais si la demande est faite au moins 48 heures à l'avance.</li>
+        <li>Une annulation ou un report demandé moins de 48 heures avant une séance entraîne des frais de 150&#8239;$.</li>
+        <li>La séance 1 dépend de la météo. Si les conditions ne s'y prêtent pas, elle est reportée d'un commun accord, sans frais.</li>
+        <li>Si je dois moi-même reporter une séance, pour une maladie par exemple, elle est reprise à la première date qui convient aux deux parties, sans frais.</li>
+      </ul>
+    </section>
+
+    <form id="e-form" novalidate>
+      <section class="e-sec">
+        <h2>Les informations <em>qu'il me manque</em></h2>
+        <div class="e-champs">
+          <div class="e-champ">
+            <label for="f-h1">Heure d'arrivée, lundi 7 décembre</label>
+            <input type="text" id="f-h1" name="Heure, séance 1 (lundi 7 décembre)" placeholder="16 h 30, par exemple" autocomplete="off">
+          </div>
+          <div class="e-champ">
+            <label for="f-h2">Heure d'arrivée, mercredi 9 décembre</label>
+            <input type="text" id="f-h2" name="Heure, séance 2 (mercredi 9 décembre)" placeholder="17 h, par exemple" autocomplete="off">
+          </div>
+          <fieldset class="e-champ e-champ--large">
+            <legend>Une section du pub sera-t-elle réservée pour la campagne&#8239;?</legend>
+            <div class="e-choix">
+              <label><input type="radio" name="Section réservée pour la campagne" value="Oui">Oui</label>
+              <label><input type="radio" name="Section réservée pour la campagne" value="Non">Non</label>
+              <label><input type="radio" name="Section réservée pour la campagne" value="À confirmer">À confirmer</label>
+            </div>
+          </fieldset>
+          <fieldset class="e-champ e-champ--large">
+            <legend>Quels formats de photo voulez-vous&#8239;?</legend>
+            <div class="e-choix">
+              <label><input type="radio" name="Formats voulus" value="Vertical">Vertical</label>
+              <label><input type="radio" name="Formats voulus" value="Horizontal">Horizontal</label>
+              <label><input type="radio" name="Formats voulus" value="Les deux">Les deux</label>
+            </div>
+          </fieldset>
+          <div class="e-champ">
+            <label for="f-ent">Nom de l'entreprise à inscrire sur la facture</label>
+            <input type="text" id="f-ent" name="Entreprise à facturer" autocomplete="organization">
+          </div>
+          <div class="e-champ">
+            <label for="f-fact">Courriel où envoyer la facture</label>
+            <input type="email" id="f-fact" name="Courriel de facturation" autocomplete="off" inputmode="email">
+          </div>
+          <div class="e-champ e-champ--large">
+            <label for="f-mood">Lien vers le moodboard</label>
+            <span class="e-aide">Facultatif. Vous pouvez aussi me l'envoyer, avec la liste des produits, en réponse à mon courriel ou à info@guillaumerouthier.ca.</span>
+            <input type="text" id="f-mood" name="Lien du moodboard" placeholder="https://" autocomplete="off" inputmode="url">
+          </div>
+          <div class="e-champ e-champ--large">
+            <label for="f-notes">Autre chose à savoir&#8239;?</label>
+            <span class="e-aide">Facultatif.</span>
+            <textarea id="f-notes" name="Notes"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="e-sec">
+        <h2>La <em>signature</em></h2>
+        <div class="e-signature">
+          <div class="e-champs">
+            <div class="e-champ">
+              <label for="f-nom">Votre nom complet</label>
+              <input type="text" id="f-nom" name="Signé par" autocomplete="name" required>
+              <span class="e-err" id="err-nom" hidden>Inscrivez votre nom complet.</span>
+            </div>
+            <div class="e-champ">
+              <label for="f-titre">Votre titre au Siboire</label>
+              <input type="text" id="f-titre" name="Titre" autocomplete="organization-title" required>
+              <span class="e-err" id="err-titre" hidden>Inscrivez votre titre.</span>
+            </div>
+            <div class="e-champ e-champ--large">
+              <label for="f-courriel">Votre courriel</label>
+              <input type="email" id="f-courriel" name="Courriel" autocomplete="email" inputmode="email" required>
+              <span class="e-err" id="err-courriel" hidden>Inscrivez une adresse courriel valide.</span>
+            </div>
+          </div>
+          <label class="e-accord">
+            <input type="checkbox" id="f-accord">
+            <span>J'ai lu cette entente et je l'accepte au nom du Siboire. Inscrire mon nom ci-dessus tient lieu de signature.</span>
+          </label>
+          <span class="e-err" id="err-accord" hidden>Cochez la case pour signer l'entente.</span>
+          <div class="e-actions">
+            <button class="e-btn" type="submit" id="e-envoyer">Signer et envoyer</button>
+            <span class="e-date" id="e-date"></span>
+          </div>
+          <div class="e-alerte" id="e-alerte" hidden>
+            <b>L'envoi automatique n'a pas fonctionné.</b> Envoyez-moi l'entente signée par courriel, tout est déjà rempli.
+            <div class="e-actions">
+              <a class="e-btn" id="e-mailto" href="#">Envoyer par courriel</a>
+              <button class="e-btn e-btn--clair" type="button" id="e-copier">Copier le texte</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <section class="e-merci" id="e-merci" hidden tabindex="-1">
+      <h2>Merci, <em>c'est signé.</em></h2>
+      <p id="e-merci-txt"></p>
+      <p id="e-merci-sig" style="margin-top:10px;font-weight:600;color:var(--ink)"></p>
+      <div class="e-actions">
+        <button class="e-btn e-btn--clair" type="button" id="e-imprimer">Imprimer ou enregistrer en PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var CLE_ENVOI = '8366173d-ddcf-43ef-92be-c5149c6f148c'; // Web3Forms : envoi automatique à info@
+      var COURRIEL = 'info@guillaumerouthier.ca';
+      var MEMOIRE = 'entente-siboire-p4x7m2';
+      var $ = function (s) { return document.querySelector(s); };
+      var form = $('#e-form');
+
+      function dateDuJour() {
+        try { return new Date().toLocaleDateString('fr-CA', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return new Date().toISOString().slice(0, 10); }
+      }
+      $('#e-date').textContent = 'Signé le ' + dateDuJour();
+
+      // brouillon gardé dans ce navigateur, au cas où la page serait fermée avant l'envoi
+      var champs = form.querySelectorAll('input[type=text],input[type=email],textarea');
+      var brouillon = {};
+      try { brouillon = JSON.parse(localStorage.getItem(MEMOIRE)) || {}; } catch (e) {}
+      function garder() { try { localStorage.setItem(MEMOIRE, JSON.stringify(brouillon)); } catch (e) {} }
+      champs.forEach(function (c) {
+        if (brouillon[c.id]) c.value = brouillon[c.id];
+        c.addEventListener('input', function () { brouillon[c.id] = c.value; garder(); });
+      });
+      form.querySelectorAll('input[type=radio]').forEach(function (r) {
+        if (brouillon['r:' + r.name] === r.value) r.checked = true;
+        r.addEventListener('change', function () { brouillon['r:' + r.name] = r.value; garder(); });
+      });
+
+      // le texte de l'entente tel qu'affiché, pour qu'il parte avec la signature
+      function texteEntente() {
+        var L = [];
+        document.querySelectorAll('[data-clause]').forEach(function (s) {
+          L.push(s.dataset.clause.toUpperCase());
+          s.querySelectorAll('.e-parties div, li, tr, .e-total, p, .e-seance > b').forEach(function (e) {
+            if (e.closest('li') && e.tagName !== 'LI') return;
+            var t = e.innerText.replace(/\s+/g, ' ').trim();
+            if (t) L.push((e.tagName === 'LI' ? '- ' : '') + t);
+          });
+          L.push('');
+        });
+        return L.join('\n');
+      }
+      function reponses() {
+        var o = {};
+        champs.forEach(function (c) { var v = c.value.trim(); if (v) o[c.name] = v; });
+        form.querySelectorAll('input[type=radio]:checked').forEach(function (r) { o[r.name] = r.value; });
+        return o;
+      }
+      function resume() {
+        var o = reponses(), L = ['ENTENTE SIGNÉE : Siboire, photos de décembre 2026', ''];
+        L.push('Signé par : ' + (o['Signé par'] || '') + ', ' + (o['Titre'] || ''));
+        L.push('Courriel : ' + (o['Courriel'] || ''));
+        L.push('Date : ' + dateDuJour());
+        L.push('');
+        Object.keys(o).forEach(function (k) { if (!/^(Signé par|Titre|Courriel)$/.test(k)) L.push(k + ' : ' + o[k]); });
+        L.push('', '--------', '', texteEntente());
+        return L.join('\n');
+      }
+
+      function verifier() {
+        var ok = true, premier = null;
+        function test(id, err, bon) {
+          var c = $(id);
+          $(err).hidden = bon;
+          c.setAttribute('aria-invalid', bon ? 'false' : 'true');
+          if (!bon) { ok = false; premier = premier || c; }
+        }
+        test('#f-nom', '#err-nom', $('#f-nom').value.trim().length > 2);
+        test('#f-titre', '#err-titre', $('#f-titre').value.trim().length > 1);
+        test('#f-courriel', '#err-courriel', /^[^ @]+@[^ @]+[.][^ @]+$/.test($('#f-courriel').value.trim()));
+        test('#f-accord', '#err-accord', $('#f-accord').checked);
+        if (premier) premier.focus();
+        return ok;
+      }
+      function reussi(parCourriel) {
+        form.hidden = true;
+        var m = $('#e-merci');
+        $('#e-merci-txt').textContent = parCourriel
+          ? "Une fois votre courriel envoyé, l'entente est confirmée. Je vous écris pour la suite."
+          : "L'entente signée m'a été envoyée, avec vos réponses. Je vous écris pour confirmer les heures et la suite.";
+        var o = reponses();
+        $('#e-merci-sig').textContent = 'Signé par ' + o['Signé par'] + ', ' + o['Titre'] + ', le ' + dateDuJour() + '.';
+        m.hidden = false; m.focus(); m.scrollIntoView({ block: 'center' });
+        try { localStorage.removeItem(MEMOIRE); } catch (e) {}
+      }
+      function secours() {
+        $('#e-alerte').hidden = false;
+        $('#e-mailto').href = 'mailto:' + COURRIEL + '?subject=' + encodeURIComponent('Entente signée : Siboire') + '&body=' + encodeURIComponent(resume());
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        if (!verifier()) return;
+        var b = $('#e-envoyer'), lib = b.textContent, o = reponses();
+        var corps = { access_key: CLE_ENVOI, subject: 'Entente signée : Siboire', from_name: 'Siboire', email: o['Courriel'], botcheck: '' };
+        corps['Entente'] = 'SIGNÉE par ' + o['Signé par'] + ' (' + o['Titre'] + '), le ' + dateDuJour() + '.';
+        Object.keys(o).forEach(function (k) { corps[k] = o[k]; });
+        corps["Texte de l'entente signée"] = texteEntente();
+        corps['Page'] = location.href.split('#')[0];
+        b.disabled = true; b.textContent = 'Envoi en cours…';
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(corps)
+        }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.success) reussi(false); else secours(); })
+          .catch(secours).then(function () { b.disabled = false; b.textContent = lib; });
+      });
+      $('#e-mailto').addEventListener('click', function () { setTimeout(function () { reussi(true); }, 600); });
+      $('#e-copier').addEventListener('click', function () {
+        var b = this, t = resume();
+        var fin = function () { b.textContent = 'Texte copié'; setTimeout(function () { b.textContent = 'Copier le texte'; }, 2500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fin, function () {});
+      });
+      $('#e-imprimer').addEventListener('click', function () { window.print(); });
+
+      window.__entente = { resume: resume, verifier: verifier }; // pour vérifier la page sans rien envoyer
+    })();
+  </script>
+</body>
+</html>
