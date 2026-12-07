@@ -150,7 +150,25 @@
     if (!liste.length) { sec.hidden = true; return; }
     $('.rv-compte', sec).textContent = pl(liste.length, type === 'video' ? 'vidéo' : type === 'page' ? 'page' : type === 'section' ? 'section' : 'photo');
     var g = $('.rv-grille', sec);
-    liste.forEach(function (m) { g.appendChild(carte(m)); });
+    // champ facultatif « groupe » : une section par groupe (ex. Sauces, Sushis), dans l'ordre d'apparition
+    var groupes = [];
+    liste.forEach(function (m) { if (m.groupe && groupes.indexOf(m.groupe) < 0) groupes.push(m.groupe); });
+    if (!groupes.length) { liste.forEach(function (m) { g.appendChild(carte(m)); }); return; }
+    var apres = sec, modele = sec.cloneNode(true);
+    groupes.forEach(function (nom, k) {
+      var s = k ? modele.cloneNode(true) : sec;
+      if (k) { s.id = sec.id + '-' + k; $('.rv-h2', s).id = s.id + '-t'; s.setAttribute('aria-labelledby', s.id + '-t'); apres.after(s); apres = s; }
+      var lot = liste.filter(function (m) { return m.groupe === nom; });
+      $('.rv-h2', s).textContent = nom;
+      $('.rv-compte', s).textContent = pl(lot.length, type === 'video' ? 'vidéo' : 'photo');
+      var avant = 0;
+      lot.forEach(function (m) {
+        var c = carte(m), r = m.w && m.h ? m.w / m.h : 0;
+        if (avant && r && Math.abs(r - avant) > 0.03) c.classList.add('rv-rangee'); // nouveau format : nouvelle rangée
+        if (r) avant = r;
+        $('.rv-grille', s).appendChild(c);
+      });
+    });
   }
   section('page', 'Pages', '#rv-pages');
   section('section', 'Sections', '#rv-sections');
