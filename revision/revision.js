@@ -13,14 +13,23 @@
   var el = function (tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
   // numérotation par type : « Vidéo 1 », « Photo 3 »
-  var nv = 0, np = 0, npg = 0, nsc = 0;
+  var nv = 0, np = 0, npg = 0, nsc = 0, nop = 0;
   var WEB = { page: 1, section: 1 }; // éléments d'une maquette de site web
   D.medias.forEach(function (m, i) {
     m.i = i;
-    m.nom = m.type === 'video' ? 'Vidéo ' + (++nv) : m.type === 'page' ? (++npg, m.titre || 'Page ' + npg) : m.type === 'section' ? (++nsc, m.titre || 'Section ' + nsc) : 'Photo ' + (++np);
-    m.vignette = m.type === 'photo' ? m.src : m.affiche;
+    m.nom = m.type === 'option' ? (++nop, (m.k ? m.k + ' · ' : '') + (m.titre || 'Option ' + nop)) : m.type === 'video' ? 'Vidéo ' + (++nv) : m.type === 'page' ? (++npg, m.titre || 'Page ' + npg) : m.type === 'section' ? (++nsc, m.titre || 'Section ' + nsc) : (++np, m.titre || 'Photo ' + np);
+    m.vignette = m.type === 'photo' || m.type === 'option' ? m.src : m.affiche;
   });
   var photos = D.medias.filter(function (m) { return m.type === 'photo'; });
+  // images qui s'ouvrent en grand : chaque photo, et pour une option de design son visuel puis son étiquette à plat
+  var vues = [];
+  D.medias.forEach(function (m) {
+    if (m.type === 'photo' || m.type === 'option') vues.push({ m: m, src: m.src });
+    if (m.type === 'option' && m.plat) vues.push({ m: m, src: m.plat });
+  });
+  // Champs facultatifs : "unite" remplace le mot « photo » (ex. « option ») ; "choix": true = le client donne son avis
+  // sur des options au lieu d'approuver un contenu fini (un seul bouton, pas de confirmation).
+  var UNITE = D.unite || 'photo', CHOIX = !!D.choix;
 
   // ── vue de Guillaume : le lien du courriel porte les commentaires du client après « #vue= »
   //    (dans le fragment de l'adresse, donc jamais envoyé au serveur). La page s'ouvre alors en lecture seule.
@@ -53,7 +62,8 @@
   var pl = function (n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); };
   var total = function () {
     var a = [];
-    if (np) a.push(pl(np, 'photo'));
+    if (np) a.push(pl(np, UNITE));
+    if (nop) a.push(pl(nop, 'option'));
     if (nv) a.push(pl(nv, 'vidéo'));
     if (npg) a.push(pl(npg, 'page'));
     if (nsc) a.push(pl(nsc, 'section'));
@@ -63,9 +73,9 @@
   // ── en-tête
   $('#rv-projet').textContent = D.projet;
   var SITE = npg + nsc > 0 && !np && !nv; // maquette de site web seulement
-  var fich = function (m) { return WEB[m.type] ? '' : ' (' + m.src.split('/').pop().split('?')[0] + ')'; };
+  var fich = function (m) { return WEB[m.type] || m.type === 'option' ? '' : ' (' + m.src.split('/').pop().split('?')[0] + ')'; };
   var prix = D.offre && D.offre.prix ? D.offre.prix + (D.offre.note ? ' ' + D.offre.note : '') : '';
-  $('#rv-lead').textContent = (SITE ? 'Voici la maquette de votre site : ' + total() + ' à valider. Chaque élément s’ouvre dans un nouvel onglet, sur ordinateur comme sur téléphone' : 'Voici ' + total() + ' à valider') + '. Prenez le temps de tout regarder : rien n\'est envoyé avant que vous cliquiez un des deux boutons au bas de la page.';
+  $('#rv-lead').textContent = D.lead ? D.lead : (SITE ? 'Voici la maquette de votre site : ' + total() + ' à valider. Chaque élément s’ouvre dans un nouvel onglet, sur ordinateur comme sur téléphone' : 'Voici ' + total() + ' à valider') + '. Prenez le temps de tout regarder : rien n\'est envoyé avant que vous cliquiez un des deux boutons au bas de la page.';
 
   // ── offre (prix proposé et ce qu'il comprend), si la page en a une
   var off = $('#rv-offre');
@@ -87,6 +97,17 @@
       var ord = el('img', 'rv-ord'); ord.src = m.affiche; ord.alt = 'Aperçu sur ordinateur : ' + m.nom; ord.loading = 'lazy'; ord.decoding = 'async';
       media.appendChild(ord);
       if (m.mobile) { var tel = el('img', 'rv-tel'); tel.src = m.mobile; tel.alt = 'Aperçu sur téléphone'; tel.loading = 'lazy'; tel.decoding = 'async'; media.appendChild(tel); }
+    } else if (m.type === 'option') {
+      // option de design : le visuel d'un côté ; de l'autre le nom, la description, la palette et l'étiquette à plat
+      c.classList.add('rv-opt');
+      var vue = function (src, cls, alt, w, h) {
+        var bb = el('button', 'rv-media ' + cls); bb.type = 'button'; bb.setAttribute('aria-label', 'Agrandir : ' + alt);
+        var i2 = el('img'); i2.src = src; i2.alt = alt; i2.loading = 'lazy'; i2.decoding = 'async';
+        if (w) { i2.width = w; i2.height = h; }
+        bb.appendChild(i2); bb.addEventListener('click', function () { ouvrirZoom(m, src); });
+        return bb;
+      };
+      media = vue(m.src, 'rv-opt-vis', m.nom + ', sur les bouteilles', m.w, m.h);
     } else if (m.type === 'video') {
       media = el('div', 'rv-media');
       var v = el('video'); v.controls = true; v.playsInline = true; v.preload = 'none'; v.poster = m.affiche; v.src = m.src;
@@ -100,8 +121,8 @@
       media.addEventListener('click', function () { ouvrirZoom(m); });
     }
     var ligne = el('div', 'rv-ligne');
-    var titre = el('span', 'rv-titre', m.nom);
-    titre.appendChild(el('span', 'rv-puce', 'À modifier'));
+    var titre = el('span', 'rv-titre', m.type === 'option' ? '' : m.nom);
+    titre.appendChild(el('span', 'rv-puce', CHOIX ? 'Commentée' : 'À modifier'));
     var b = el('button', 'rv-btn-comm', 'Commenter'); b.type = 'button';
     ligne.appendChild(titre);
     if (WEB[m.type]) {
@@ -111,7 +132,7 @@
 
     var zone = el('div', 'rv-zone'); zone.hidden = true;
     var ta = el('textarea'); ta.id = 'c-' + m.i; ta.setAttribute('aria-label', 'Commentaire pour ' + m.nom);
-    ta.placeholder = m.type === 'section' ? 'Ce que vous aimeriez changer dans cette section' : m.type === 'page' ? 'Ce que vous aimeriez changer sur cette page' : m.type === 'video' ? 'Ce que vous aimeriez changer dans cette vidéo' : 'Ce que vous aimeriez changer sur cette photo';
+    ta.placeholder = m.type === 'option' ? 'Ce que vous aimez ou aimeriez changer sur cette option' : m.type === 'section' ? 'Ce que vous aimeriez changer dans cette section' : m.type === 'page' ? 'Ce que vous aimeriez changer sur cette page' : m.type === 'video' ? 'Ce que vous aimeriez changer dans cette vidéo' : CHOIX ? 'Ce que vous aimez ou aimeriez changer sur cette option' : 'Ce que vous aimeriez changer sur cette photo';
     ta.value = etat.c[m.i] || ''; ta.readOnly = !!VUE;
     var outils = el('div', 'rv-outils');
     if (m.type === 'video') {
@@ -139,7 +160,20 @@
     ta.addEventListener('input', maj);
     ta.addEventListener('blur', function () { if (!ta.value.trim()) { ta.value = ''; etat.c[m.i] = ''; zone.hidden = true; b.hidden = false; rafraichir(); } });
 
-    c.appendChild(media); c.appendChild(ligne); c.appendChild(zone);
+    if (m.type === 'option') {
+      var corps = el('div', 'rv-opt-corps');
+      if (m.k) corps.appendChild(el('p', 'rv-opt-k', m.k));
+      corps.appendChild(el('h3', 'rv-opt-nom', m.titre));
+      if (m.texte) corps.appendChild(el('p', 'rv-opt-txt', m.texte));
+      if (m.couleurs && m.couleurs.length) {
+        var pal = el('ul', 'rv-opt-pal'); pal.setAttribute('aria-label', 'Palette : ' + m.couleurs.join(', '));
+        m.couleurs.forEach(function (k) { var li = el('li'); li.style.background = k; pal.appendChild(li); });
+        corps.appendChild(pal);
+      }
+      if (m.plat) corps.appendChild(vue(m.plat, 'rv-opt-plat', m.nom + ', étiquette à plat', m.pw, m.ph));
+      corps.appendChild(ligne); corps.appendChild(zone);
+      c.appendChild(media); c.appendChild(corps);
+    } else { c.appendChild(media); c.appendChild(ligne); c.appendChild(zone); }
     cartes.push({ m: m, sync: sync, ouvrir: function () { zone.hidden = false; b.hidden = true; ta.focus(); } });
     return c;
   }
@@ -148,7 +182,7 @@
     var sec = $(id);
     if (!sec) return;
     if (!liste.length) { sec.hidden = true; return; }
-    $('.rv-compte', sec).textContent = pl(liste.length, type === 'video' ? 'vidéo' : type === 'page' ? 'page' : type === 'section' ? 'section' : 'photo');
+    $('.rv-compte', sec).textContent = pl(liste.length, type === 'video' ? 'vidéo' : type === 'page' ? 'page' : type === 'section' ? 'section' : type === 'option' ? 'option' : UNITE);
     var g = $('.rv-grille', sec);
     // champ facultatif « groupe » : une section par groupe (ex. Sauces, Sushis), dans l'ordre d'apparition
     var groupes = [];
@@ -160,7 +194,7 @@
       if (k) { s.id = sec.id + '-' + k; $('.rv-h2', s).id = s.id + '-t'; s.setAttribute('aria-labelledby', s.id + '-t'); apres.after(s); apres = s; }
       var lot = liste.filter(function (m) { return m.groupe === nom; });
       $('.rv-h2', s).textContent = nom;
-      $('.rv-compte', s).textContent = pl(lot.length, type === 'video' ? 'vidéo' : 'photo');
+      $('.rv-compte', s).textContent = pl(lot.length, type === 'video' ? 'vidéo' : type === 'option' ? 'option' : UNITE);
       var avant = 0;
       lot.forEach(function (m) {
         var c = carte(m), r = m.w && m.h ? m.w / m.h : 0;
@@ -172,6 +206,7 @@
   }
   section('page', 'Pages', '#rv-pages');
   section('section', 'Sections', '#rv-sections');
+  section('option', 'Options', '#rv-options');
   section('video', 'Vidéos', '#rv-videos');
   section('photo', 'Photos', '#rv-photos');
 
@@ -184,14 +219,15 @@
   function rafraichir() {
     var n = nbComm(), g = !!(etat.general || '').trim();
     cartes.forEach(function (k) { k.sync(); });
-    $('#rv-nb').textContent = n ? pl(n, 'élément') + ' à modifier' : (g ? 'Un commentaire général' : 'Aucun commentaire');
+    $('#rv-nb').textContent = n ? (CHOIX ? pl(n, UNITE) + ' avec un commentaire' : pl(n, 'élément') + ' à modifier') : (g ? 'Un commentaire général' : 'Aucun commentaire');
     var rev = n > 0 || g;
     bRev.classList.toggle('est-principal', rev);
     bOk.classList.toggle('est-principal', !rev);
-    bRev.textContent = n ? 'Demander une révision (' + n + ')' : 'Demander une révision';
+    bRev.textContent = (CHOIX ? 'Envoyer mes commentaires' : 'Demander une révision') + (n ? ' (' + n + ')' : '');
+    if (CHOIX) { bOk.hidden = true; bRev.classList.add('est-principal'); }
     var e = etat.envoi, bandeau = $('#rv-envoye');
     bandeau.hidden = !e;
-    if (e) $('#rv-envoye-txt').innerHTML = (e.type === 'ok' ? '<b>Vous avez confirmé le tout</b>' : '<b>Demande de révision envoyée</b>') + ' le ' + e.quand + '. Vous pouvez encore ajouter des commentaires et renvoyer.';
+    if (e) $('#rv-envoye-txt').innerHTML = (e.type === 'ok' ? '<b>Vous avez confirmé le tout</b>' : (CHOIX ? '<b>Commentaires envoyés</b>' : '<b>Demande de révision envoyée</b>')) + ' le ' + e.quand + '. Vous pouvez encore ajouter des commentaires et renvoyer.';
   }
   var tInfo;
   function info(msg) {
@@ -206,7 +242,7 @@
   }
   function message() {
     var L = [], g = (etat.general || '').trim(), nom = (etat.nom || '').trim();
-    L.push(mode === 'ok' ? 'CONFIRMATION : tout est approuvé tel quel.' : 'DEMANDE DE RÉVISION');
+    L.push(mode === 'ok' ? 'CONFIRMATION : tout est approuvé tel quel.' : CHOIX ? 'COMMENTAIRES SUR LES OPTIONS' : 'DEMANDE DE RÉVISION');
     L.push('Projet : ' + D.projet);
     if (nom) L.push('De : ' + nom);
     L.push('Contenu : ' + total());
@@ -226,9 +262,10 @@
     var o = { access_key: D.cle, subject: sujet(), from_name: D.projet, email: nom, botcheck: '' }; // email : adresse de réponse du courriel
     o['Réponse du client'] = mode === 'ok'
       ? 'TOUT EST CONFIRMÉ : aucune modification demandée (' + total() + ').'
+      : CHOIX ? 'COMMENTAIRES : ' + (n ? pl(n, UNITE) + ' avec un commentaire' : 'commentaire général seulement') + ' sur ' + total() + '.'
       : 'RÉVISION DEMANDÉE : ' + (n ? pl(n, 'élément') + ' à modifier' : 'commentaire général seulement') + ' sur ' + total() + '.';
     if (mode === 'rev') {
-      lignes().forEach(function (x) { o['À modifier : ' + x.m.nom + fich(x.m)] = x.t + String.fromCharCode(10) + (WEB[x.m.type] ? 'Page : ' + new URL(x.m.src, location.href).href : 'Image : ' + new URL(x.m.vignette, location.href).href); });
+      lignes().forEach(function (x) { o[(CHOIX ? 'Commentaire : ' : 'À modifier : ') + x.m.nom + fich(x.m)] = x.t + String.fromCharCode(10) + (WEB[x.m.type] ? 'Page : ' + new URL(x.m.src, location.href).href : 'Image : ' + new URL(x.m.vignette, location.href).href); });
       if (g) o['Commentaire général'] = g;
     }
     o['Voir les commentaires sur les images'] = location.href.split('#')[0] + '#vue=' + coder({ c: propres(), g: mode === 'rev' ? g : '', n: nom, m: mode });
@@ -238,7 +275,7 @@
     return o;
   }
   function propres() { var o = {}; if (mode === 'rev') lignes().forEach(function (x) { o[x.m.i] = x.t; }); return o; }
-  var sujet = function () { return (mode === 'ok' ? 'Confirmation' : 'Demande de révision') + ' · ' + D.projet; };
+  var sujet = function () { return (mode === 'ok' ? 'Confirmation' : CHOIX ? 'Commentaires sur les options' : 'Demande de révision') + ' · ' + D.projet; };
 
   function ouvrirResume(m) {
     mode = m;
@@ -246,15 +283,15 @@
     $('#rv-dlg-form').hidden = false; $('#rv-dlg-ok').hidden = true; $('#rv-alerte').hidden = true; $('#rv-envoyer').hidden = false; $('#rv-nom-err').hidden = true;
     var liste = $('#rv-recap'); liste.textContent = '';
     if (mode === 'rev') {
-      $('#rv-dlg-t').textContent = 'Votre demande de révision';
-      $('#rv-dlg-p').textContent = 'Relisez vos commentaires. Les éléments sans commentaire sont considérés comme approuvés.';
+      $('#rv-dlg-t').textContent = CHOIX ? 'Vos commentaires' : 'Votre demande de révision';
+      $('#rv-dlg-p').textContent = CHOIX ? 'Relisez vos commentaires avant de les envoyer.' : 'Relisez vos commentaires. Les éléments sans commentaire sont considérés comme approuvés.';
       lignes().forEach(function (x) {
         var li = el('li'), im = el('img'); im.src = x.m.vignette; im.alt = '';
         var d = el('div'); d.appendChild(el('b', null, x.m.nom)); d.appendChild(el('span', null, x.t));
         li.appendChild(im); li.appendChild(d); liste.appendChild(li);
       });
       if (g) { var li = el('li'), d = el('div'); d.appendChild(el('b', null, 'Commentaire général')); d.appendChild(el('span', null, g)); li.appendChild(el('span')); li.appendChild(d); liste.appendChild(li); }
-      $('#rv-envoyer').textContent = 'Envoyer la demande';
+      $('#rv-envoyer').textContent = CHOIX ? 'Envoyer' : 'Envoyer la demande';
     } else {
       $('#rv-dlg-t').textContent = 'Tout confirmer ?';
       $('#rv-dlg-p').textContent = (SITE ? 'Vous approuvez la maquette telle quelle (' + total() + ')' + (prix ? ', au prix proposé de ' + prix : '') : 'Vous approuvez tout le contenu tel quel (' + total() + ')') + '. ' +
@@ -267,7 +304,7 @@
   }
   bRev.addEventListener('click', function () {
     if (!nbComm() && !(etat.general || '').trim()) {
-      info('Écrivez d\'abord un commentaire sous l’élément à modifier.');
+      info(CHOIX ? 'Écrivez d\'abord un commentaire sous une option.' : 'Écrivez d\'abord un commentaire sous l’élément à modifier.');
       var p = $('.rv-carte'); if (p) p.scrollIntoView({ block: 'center' });
       return;
     }
@@ -283,8 +320,8 @@
     etat.envoi = { type: mode, quand: d.toLocaleDateString('fr-CA', { day: 'numeric', month: 'long' }) + ' à ' + d.toLocaleTimeString('fr-CA', { hour: '2-digit', minute: '2-digit' }) };
     sauver(); rafraichir();
     $('#rv-dlg-form').hidden = true; $('#rv-dlg-ok').hidden = false;
-    $('#rv-ok-t').textContent = parCourriel === true ? 'Votre courriel est prêt.' : (mode === 'ok' ? 'C\'est confirmé, merci.' : 'Demande envoyée, merci.');
-    $('#rv-ok-p').textContent = parCourriel === true ? 'Il reste à appuyer sur Envoyer dans votre application de courriel pour que Guillaume le reçoive.' : mode === 'ok' ? 'Guillaume a reçu votre confirmation.' : 'Guillaume a reçu vos commentaires et vous revient avec la version corrigée.';
+    $('#rv-ok-t').textContent = parCourriel === true ? 'Votre courriel est prêt.' : (mode === 'ok' ? 'C\'est confirmé, merci.' : CHOIX ? 'Commentaires envoyés, merci.' : 'Demande envoyée, merci.');
+    $('#rv-ok-p').textContent = parCourriel === true ? 'Il reste à appuyer sur Envoyer dans votre application de courriel pour que Guillaume le reçoive.' : mode === 'ok' ? 'Guillaume a reçu votre confirmation.' : CHOIX ? 'Guillaume a reçu vos commentaires et vous revient pour la suite.' : 'Guillaume a reçu vos commentaires et vous revient avec la version corrigée.';
     $('#rv-fermer').focus();
   }
   function secours() { // l'envoi automatique n'est pas disponible : le client envoie le même résumé lui-même
@@ -316,25 +353,29 @@
   // ── agrandissement d'une photo, avec le même champ de commentaire
   var zoom = $('#rv-zoom'), zi = 0, zta = $('#rv-zoom-ta');
   function montrer() {
-    var m = photos[zi];
-    $('#rv-zoom-img').src = m.src; $('#rv-zoom-img').alt = m.nom;
-    $('#rv-zoom-nom').textContent = m.nom + ' sur ' + photos.length;
+    var m = vues[zi].m;
+    $('#rv-zoom-img').src = vues[zi].src; $('#rv-zoom-img').alt = m.nom;
+    $('#rv-zoom-nom').textContent = m.titre ? m.nom : m.nom + ' sur ' + photos.length;
     zta.value = etat.c[m.i] || ''; zta.readOnly = !!VUE;
-    if (VUE) zta.placeholder = 'Aucun commentaire sur cette photo';
+    if (VUE) zta.placeholder = 'Aucun commentaire sur cette ' + UNITE; else if (CHOIX) zta.placeholder = 'Ce que vous aimez ou aimeriez changer sur cette option';
     zta.setAttribute('aria-label', 'Commentaire pour ' + m.nom);
   }
-  function ouvrirZoom(m) { zi = photos.indexOf(m); montrer(); zoom.showModal(); }
-  function pas(d) { zi = (zi + d + photos.length) % photos.length; montrer(); }
+  function ouvrirZoom(m, src) {
+    zi = 0;
+    vues.forEach(function (v, k) { if (v.m === m && (!src || v.src === src)) zi = k; });
+    montrer(); zoom.showModal();
+  }
+  function pas(d) { zi = (zi + d + vues.length) % vues.length; montrer(); }
   $('#rv-zoom-g').addEventListener('click', function () { pas(-1); });
   $('#rv-zoom-d').addEventListener('click', function () { pas(1); });
   $('#rv-zoom-x').addEventListener('click', function () { zoom.close(); });
   $('#rv-zoom-ok').addEventListener('click', function () { zoom.close(); });
-  zta.addEventListener('input', function () { etat.c[photos[zi].i] = zta.value; rafraichir(); sauver(); });
+  zta.addEventListener('input', function () { etat.c[vues[zi].m.i] = zta.value; rafraichir(); sauver(); });
   zoom.addEventListener('keydown', function (e) {
     if (e.target === zta) return;
     if (e.key === 'ArrowLeft') pas(-1); else if (e.key === 'ArrowRight') pas(1);
   });
-  zoom.addEventListener('close', function () { var c = document.getElementById('media-' + photos[zi].i); if (c) c.scrollIntoView({ block: 'nearest' }); });
+  zoom.addEventListener('close', function () { var c = document.getElementById('media-' + vues[zi].m.i); if (c) c.scrollIntoView({ block: 'nearest' }); });
   [dlg, zoom].forEach(function (d) { d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); });
 
   $('#rv-envoye-b').addEventListener('click', function () { var p = $('.rv-carte'); if (p) p.scrollIntoView({ block: 'start' }); });
@@ -345,10 +386,11 @@
     document.body.classList.add('est-vue');
     var qui = (VUE.n || '').trim(), L = D.medias.filter(function (m) { return txt(m.i); });
     $('.rv-top-k').textContent = 'Réponse du client';
-    $('.rv-k').textContent = VUE.m === 'ok' ? 'Tout est confirmé' : 'Révision demandée';
-    $('.rv-h1 em').textContent = VUE.m === 'ok' ? 'tout est confirmé.' : 'les modifications.';
+    $('.rv-k').textContent = VUE.m === 'ok' ? 'Tout est confirmé' : CHOIX ? 'Commentaires reçus' : 'Révision demandée';
+    $('.rv-h1 em').textContent = VUE.m === 'ok' ? 'tout est confirmé.' : CHOIX ? 'les commentaires.' : 'les modifications.';
     $('#rv-lead').textContent = VUE.m === 'ok'
       ? (qui ? qui + ' a' : 'Le client a') + ' approuvé ' + total() + ' sans modification.'
+      : CHOIX ? (qui ? qui + ' a' : 'Le client a') + ' commenté ' + pl(L.length, UNITE) + '. Cliquez une ligne pour aller à cette option ; celles qui sont commentées sont encadrées plus bas.'
       : (qui ? qui + ' demande' : 'Le client demande') + ' une modification sur ' + pl(L.length, 'élément') + '. Cliquez une ligne pour aller à cet élément ; ceux à modifier sont encadrés plus bas.';
     var sec = $('#rv-vue'), ul = $('#rv-vue-liste');
     L.forEach(function (m) {
