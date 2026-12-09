@@ -45,7 +45,7 @@
     //    l'écran. On part donc sur du blanc - jamais de flash de la page cible.
     var cover = document.createElement('div');
     cover.style.cssText =
-      'position:fixed;inset:0;z-index:998;background:#faf8f3;' +
+      'position:fixed;inset:0;z-index:998;background:#faf6f1;' +
       'transform:translateY(100%);will-change:transform;pointer-events:none;';
     document.body.appendChild(cover);
 
@@ -172,7 +172,7 @@
       try { sessionStorage.setItem('curtainIn', '1'); } catch (er) {}
       var c = document.createElement('div');
       c.style.cssText =
-        'position:fixed;inset:0;z-index:3000;background:#faf8f3;' +
+        'position:fixed;inset:0;z-index:3000;background:#faf6f1;' +
         'transform:translateY(100%);pointer-events:none;will-change:transform;';
       document.body.appendChild(c);
       requestAnimationFrame(function () {

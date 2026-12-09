@@ -1,7 +1,7 @@
 /* Page de révision client : le client regarde les photos et vidéos, commente celles à modifier,
    puis demande une révision ou confirme. Gabarit commun à toutes les pages /revision/<client>/. */
 :root{
-  --cream:#faf8f3; --ink:#141414; --gris:#5c5c5c; --trait:rgba(0,0,0,.12); --accent:#7d6a4f; --accent-pale:#f1ebe0;
+  --cream:#faf6f1; --ink:#141414; --gris:#5c5c5c; --trait:rgba(0,0,0,.12); --accent:#7d6a4f; --accent-pale:#f1ebe0;
   --font:'Montserrat',system-ui,-apple-system,sans-serif; --font-titre:'Lora',Georgia,serif;
   --mx:clamp(20px,5vw,80px); --barre:84px;
 }
@@ -102,7 +102,7 @@ a.rv-btn-comm{display:inline-grid;place-items:center;text-decoration:none;color:
 .rv-aide{font-size:13px;color:var(--gris);margin-top:6px}
 
 /* barre d'action fixe */
-.rv-barre{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(250,248,243,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--trait);padding:14px var(--mx) calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.rv-barre{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(250,246,241,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--trait);padding:14px var(--mx) calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px}
 .rv-etat{font-size:14px;min-width:0}
 .rv-etat b{font-weight:600}
 .rv-etat span{display:block;font-size:12px;color:var(--gris)}

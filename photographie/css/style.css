@@ -23,7 +23,7 @@
   --noir:  #000000;
   --brun:  #141414;
   --sable: #6b6b6b;
-  --blanc: #faf8f3;
+  --blanc: #faf6f1;
 
   /* Échelle typographique */
   --t1: 125pt;
@@ -33,10 +33,10 @@
   --tx: 12pt;
 }
 
-html { background: #faf8f3; }
+html { background: #faf6f1; }
 body {
   font-family: var(--font-mono);
-  background: #faf8f3;
+  background: #faf6f1;
 }
 
 body.intro-active {
@@ -60,7 +60,7 @@ html.js-spa-nav #intro-video-wrap {
 #intro-bg {
   position: fixed;
   inset: 0;
-  background: #faf8f3;
+  background: #faf6f1;
   z-index: 998;
   pointer-events: none;
   clip-path: inset(0 0 0% 0);
@@ -90,7 +90,7 @@ html.js-spa-nav #intro-video-wrap {
 .nav-menu {
   position: fixed;
   inset: 0;
-  background: #faf8f3;
+  background: #faf6f1;
   z-index: 90;
   display: flex;
   flex-direction: column;
@@ -221,7 +221,7 @@ body.cn-page .navbar::before {
   right: var(--grid-margin, 24px);
   width: auto;
   height: 2px;
-  background: #faf8f3;
+  background: #faf6f1;
 }
 
 .nav-logo {
@@ -304,7 +304,7 @@ body.cn-page .navbar::before {
   display: block;
   width: 26px;
   height: 1.5px;
-  background: #faf8f3;
+  background: #faf6f1;
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -438,7 +438,7 @@ br.br-mobile { display: none; }
   letter-spacing: -0.01em;
   color: #ffffff;
   text-decoration: none;
-  border: 1px solid #faf8f3;
+  border: 1px solid #faf6f1;
   border-radius: 999px;
   padding: 11px 26px;
   margin-bottom: 22px;
@@ -446,14 +446,14 @@ br.br-mobile { display: none; }
 }
 
 @media (hover: hover) {
-  .hero-cta:hover { background: #faf8f3; color: #141414; }
+  .hero-cta:hover { background: #faf6f1; color: #141414; }
 }
 
 /* Bouton style 2 - case blanche pleine, texte en découpe (on voit l'image
    à travers les lettres) via mix-blend lighten : boîte blanche reste blanche,
    texte noir laisse passer l'arrière-plan. */
 .hero-cta--fill {
-  background: #faf8f3;
+  background: #faf6f1;
   color: #141414;
   border: none;
   font-weight: 600;
@@ -526,7 +526,7 @@ br.br-mobile { display: none; }
 
 .hero-filet {
   border: none;
-  border-top: 2px solid #faf8f3;
+  border-top: 2px solid #faf6f1;
   margin: 0;
 }
 
@@ -573,7 +573,7 @@ br.br-mobile { display: none; }
   }
   /* Variante hero/blanc : s'inverse en blanc plein sur texte noir */
   .hero .btn-contact:hover {
-    background: #faf8f3;
+    background: #faf6f1;
     color: #141414;
   }
 }
@@ -633,7 +633,7 @@ textarea:focus-visible {
 
 .services {
   padding-top: 230px;
-  background: #faf8f3;
+  background: #faf6f1;
 }
 
 .services-header {
@@ -1313,7 +1313,7 @@ textarea:focus-visible {
     position: fixed;
     width: 64px;
     height: 64px;
-    background: #faf8f3;
+    background: #faf6f1;
     border-radius: 50%;
     pointer-events: none;
     z-index: 99999;
@@ -1493,7 +1493,7 @@ textarea:focus-visible {
 .nsv {
   display: flex;
   flex-direction: column;
-  background: #faf8f3;
+  background: #faf6f1;
   margin-top: 72px;
 }
 
@@ -1662,7 +1662,7 @@ textarea:focus-visible {
 
 /* Case beige, coins arrondis, textes blancs */
 .tem-card {
-  background: #faf8f3;
+  background: #faf6f1;
   border-radius: 20pt;
   padding: 28px 26px;
   color: #141414;
@@ -1763,7 +1763,7 @@ textarea:focus-visible {
   height: 46px;
   flex-shrink: 0;
   border: 1.5px solid #141414;
-  background: #faf8f3;
+  background: #faf6f1;
   color: #141414;
   font-size: 16px;
   line-height: 1;
@@ -2125,7 +2125,7 @@ textarea:focus-visible {
    entrée en cascade, verrou de défilement, focus visible.
    ═════════════════════════════════════════════════════════ */
 .nav-menu {
-  background: #faf8f3;
+  background: #faf6f1;
   color: #141414;
   justify-content: center;
   padding: 96px 32px calc(48px + env(safe-area-inset-bottom, 0px));
