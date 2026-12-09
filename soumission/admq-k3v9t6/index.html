@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Soumission · ADMQ · Guillaume Routhier</title>
+  <!-- Page privée : hors des moteurs de recherche, accessible seulement par son lien -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#faf8f3; --ink:#141414; --texte:#3a3a3a; --gris:#5c5c5c; --trait:rgba(0,0,0,.12); --accent:#7d6a4f; --accent-pale:#f1ebe0;
+      --font:'Montserrat',system-ui,-apple-system,sans-serif; --font-titre:'Lora',Georgia,serif;
+      --mx:clamp(20px,5vw,80px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--cream);scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:calc(env(safe-area-inset-bottom) + 80px)}
+    a{color:inherit}
+    :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    [hidden]{display:none !important}
+
+    /* en-tête, même écriture que le reste du site */
+    .s-top{padding:22px var(--mx);border-bottom:1px solid var(--trait);display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .s-nom{font-size:12pt;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+    .s-k{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+
+    .s-page{max-width:calc(1040px + 2 * var(--mx));padding:0 var(--mx)}
+    .s-intro{padding:clamp(40px,7vw,90px) 0 0}
+    .s-intro .s-k{margin-bottom:14px}
+    h1{font-family:var(--font-titre);font-weight:500;font-size:clamp(36px,6vw,68px);line-height:1.02;letter-spacing:-.01em;transform:scaleX(.9);transform-origin:left center}
+    h1 em,h2 em{font-style:italic;color:var(--accent)}
+    .s-lead{margin-top:20px;max-width:60ch;font-size:16px;color:var(--texte)}
+    .s-parties{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .s-parties div{padding:18px;border-radius:16px;background:var(--accent-pale);font-size:14px;color:var(--texte);overflow-wrap:anywhere}
+    .s-parties b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin:4px 0 2px}
+
+    .s-sec{padding-top:clamp(40px,6vw,72px)}
+    h2{font-family:var(--font-titre);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.15;transform:scaleX(.9);transform-origin:left center;padding-bottom:12px;border-bottom:1px solid var(--trait);margin-bottom:20px}
+    .s-sec > p{font-size:15px;color:var(--texte);max-width:66ch}
+    .s-sec > p + p{margin-top:10px}
+    .s-liste{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--texte)}
+    .s-liste li{padding-left:18px;position:relative}
+    .s-liste li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+    /* le constat */
+    .s-constat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);counter-reset:c}
+    .s-constat div{counter-increment:c;padding-top:14px;border-top:1px solid var(--trait);font-size:15px;color:var(--texte)}
+    .s-constat div::before{content:counter(c);display:block;font-family:var(--font-titre);font-size:22px;color:var(--accent);margin-bottom:4px}
+    .s-constat b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+
+    /* la direction visuelle : références en mouvement */
+    .s-refs{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+    .s-refs video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--accent-pale)}
+    .s-credit{margin-top:14px;font-size:13px;color:var(--gris);max-width:none !important}
+    .s-credit a{text-underline-offset:4px}
+
+    /* les deux vidéos */
+    .s-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .s-video{display:flex;flex-direction:column;padding:clamp(20px,2.6vw,30px);border:1px solid var(--trait);border-radius:18px;background:#fff}
+    .s-video h3{font-family:var(--font-titre);font-weight:500;font-size:clamp(22px,2.4vw,27px);line-height:1.15;margin:6px 0 16px;text-wrap:balance}
+    .s-faits{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:14px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--trait)}
+    .s-faits dt{color:var(--gris)}
+    .s-faits dd{font-weight:500}
+    .s-video .s-liste{font-size:14px;margin-bottom:22px}
+    .s-prix{margin-top:auto;padding-top:18px;border-top:1px solid var(--trait);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+    .s-prix span{font-size:13px;color:var(--gris)}
+    .s-prix b{font-family:var(--font-titre);font-weight:500;font-size:32px;line-height:1;white-space:nowrap}
+
+    /* le forfait */
+    .s-forfait{margin-top:16px;padding:clamp(24px,3.4vw,40px);border-radius:18px;background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+    .s-forfait .s-k{color:rgba(255,255,255,.66)}
+    .s-forfait h3{font-family:var(--font-titre);font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:8px 0 12px;text-wrap:balance}
+    .s-forfait h3 em{font-style:italic;color:#d9c7a8}
+    .s-forfait p{font-size:15px;color:rgba(255,255,255,.82);max-width:48ch}
+    .s-calcul{font-size:14px}
+    .s-calcul div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.82)}
+    .s-calcul div span:last-child{white-space:nowrap;font-weight:500}
+    .s-calcul .s-total{border:0;padding-top:16px;align-items:baseline;color:#fff}
+    .s-calcul .s-total span:first-child{font-weight:600}
+    .s-calcul .s-total b{font-family:var(--font-titre);font-weight:500;font-size:clamp(38px,4.4vw,52px);line-height:1;white-space:nowrap}
+    .s-taxes{margin-top:12px;font-size:13px;color:var(--gris)}
+
+    /* ce que le prix couvre */
+    .s-couvre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+    .s-couvre div{padding:16px 0;border-bottom:1px solid var(--trait);font-size:15px;color:var(--texte)}
+    .s-couvre b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+    .s-note{margin-top:22px;padding:20px 22px;border-radius:16px;background:var(--accent-pale);font-size:15px;color:var(--texte);max-width:none !important}
+    .s-note b{color:var(--ink);font-weight:600}
+
+    /* inclus */
+    .s-inclus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .s-inclus div{padding:18px;border:1px solid var(--trait);border-radius:16px;background:#fff;font-size:14px;color:var(--texte)}
+    .s-inclus b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+
+    /* calendrier */
+    .s-dates{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+    .s-dates li{padding-top:14px;border-top:2px solid var(--ink);font-size:14px;color:var(--texte)}
+    .s-dates time{display:block;font-family:var(--font-titre);font-size:21px;line-height:1.2;color:var(--ink);margin-bottom:6px}
+    .s-dates b{display:block;font-weight:600;color:var(--ink)}
+
+    .s-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+    .s-duo h2{margin-bottom:16px}
+
+    /* la suite */
+    .s-suite{margin-top:clamp(40px,6vw,72px);padding:clamp(24px,3.4vw,40px);border-radius:18px;background:var(--accent-pale)}
+    .s-suite h2{border:0;padding:0;margin-bottom:8px}
+    .s-suite p{font-size:15px;color:var(--texte);max-width:60ch}
+    .s-actions{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+    .s-btn{min-height:52px;padding:0 28px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none;display:inline-grid;place-items:center;text-align:center}
+    .s-btn:hover{background:#333}
+    .s-btn--clair{background:transparent;color:var(--ink)}
+    .s-btn--clair:hover{background:var(--ink);color:#fff}
+    .s-coord{margin-top:18px;font-size:14px;color:var(--gris)}
+    .s-coord a{text-underline-offset:4px}
+
+    @media(max-width:900px){
+      .s-dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .s-forfait{grid-template-columns:1fr;align-items:start}
+    }
+    @media(max-width:800px){
+      .s-parties{grid-template-columns:1fr}
+    }
+    @media(max-width:680px){
+      .s-parties,.s-constat,.s-videos,.s-couvre,.s-duo,.s-inclus{grid-template-columns:1fr}
+      .s-refs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .s-duo{gap:0}
+      .s-duo > div + div{padding-top:clamp(40px,6vw,72px)}
+    }
+    @media(max-width:440px){
+      .s-dates{grid-template-columns:1fr}
+    }
+    @media print{
+      .s-actions{display:none !important}
+      html,body{background:#fff}
+      body{padding:0}
+      .s-sec,.s-video,.s-forfait,.s-suite{break-inside:avoid}
+      .s-refs{display:none}
+      .s-forfait{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+      .s-forfait p,.s-calcul div,.s-forfait .s-k{color:var(--texte)}
+      .s-calcul div{border-color:var(--trait)}
+      .s-calcul .s-total{color:var(--ink)}
+      .s-forfait h3 em{color:var(--accent)}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="s-top">
+    <a class="s-nom" href="/">Guillaume Routhier</a>
+    <span class="s-k">Soumission</span>
+  </header>
+
+  <main class="s-page">
+    <section class="s-intro">
+      <p class="s-k">Motion design, congrès 2027</p>
+      <h1>ADMQ, <em>deux vidéos, une seule identité.</em></h1>
+      <p class="s-lead">Voici ma proposition pour refaire vos deux vidéos à partir de zéro&#8239;: la capsule d'invitation au congrès 2027 et la vidéo de présentation de vos services. Vous y trouverez ce qui est livré, le prix de chaque vidéo et ce qu'il couvre.</p>
+      <div class="s-parties">
+        <div><span class="s-k">Préparée pour</span><b>ADMQ</b>Association des directeurs municipaux du Québec. À l'attention de Sandrine Thivierge, conseillère aux partenariats et aux communications.</div>
+        <div><span class="s-k">Préparée par</span><b>Guillaume Routhier</b>Photographie et design graphique<br>info@guillaumerouthier.ca<br>438 499-9314</div>
+        <div><span class="s-k">Soumission n<sup>o</sup> S20261209</span><b>9 décembre 2026</b>Valide 30 jours. Deux vidéos en motion design, à livrer en janvier et en juin 2027.</div>
+      </div>
+    </section>
+
+    <section class="s-sec">
+      <h2>Le <em>constat</em></h2>
+      <div class="s-constat">
+        <div><b>Deux vidéos qui ne se ressemblent pas</b>Vos deux vidéos actuelles ont l'air de venir de deux entreprises différentes.</div>
+        <div><b>Une identité qu'on ne sent pas</b>Les couleurs sont trop neutres. On ne reconnaît pas l'ADMQ.</div>
+        <div><b>Plus de fichiers sources</b>Les fichiers d'origine n'existent plus. Tout est donc refait à partir de zéro.</div>
+      </div>
+    </section>
+
+    <section class="s-sec">
+      <h2>La direction, <em>en mouvement</em></h2>
+      <p>Voici le genre de mouvement que je vise pour vos deux vidéos&#8239;: du texte qui s'anime, des formes simples, des couleurs franches et un rythme soutenu. Le tout sera repris dans les couleurs de l'ADMQ.</p>
+      <div class="s-refs">
+        <video src="direction/ref-1.mp4" poster="direction/ref-1.webp" muted loop playsinline preload="none" aria-label="Référence de motion design 1"></video>
+        <video src="direction/ref-2.mp4" poster="direction/ref-2.webp" muted loop playsinline preload="none" aria-label="Référence de motion design 2"></video>
+        <video src="direction/ref-3.mp4" poster="direction/ref-3.webp" muted loop playsinline preload="none" aria-label="Référence de motion design 3"></video>
+        <video src="direction/ref-4.mp4" poster="direction/ref-4.webp" muted loop playsinline preload="none" aria-label="Référence de motion design 4"></video>
+        <video src="direction/ref-5.mp4" poster="direction/ref-5.webp" muted loop playsinline preload="none" aria-label="Référence de motion design 5"></video>
+        <video src="direction/ref-6.mp4" poster="direction/ref-6.webp" muted loop playsinline preload="none" aria-label="Référence de motion design 6"></video>
+      </div>
+      <p class="s-credit">Ces six extraits sont des références d'inspiration, réalisées par d'autres studios pour Google Workspace, Square, GoFractional, Wise et d'autres marques. Ils ne sont pas de moi.</p>
+    </section>
+
+    <section class="s-sec">
+      <h2>Les deux vidéos <em>et leur prix</em></h2>
+      <div class="s-videos">
+        <article class="s-video">
+          <span class="s-k">Vidéo 1, prioritaire</span>
+          <h3>Capsule d'invitation au congrès 2027</h3>
+          <dl class="s-faits">
+            <dt>Durée</dt><dd>Environ 15 secondes</dd>
+            <dt>Livraison</dt><dd>Début janvier 2027</dd>
+          </dl>
+          <ul class="s-liste">
+            <li>Capsule promotionnelle refaite au complet.</li>
+            <li>Les couleurs actuelles de l'ADMQ sont conservées.</li>
+            <li>Les dates du congrès sont mises à jour&#8239;: la capsule affiche encore 2025, elle affichera 2027.</li>
+          </ul>
+          <div class="s-prix"><span>Prix de la capsule</span><b>1&#8239;250&#8239;$</b></div>
+        </article>
+        <article class="s-video">
+          <span class="s-k">Vidéo 2</span>
+          <h3>Présentation des services de l'ADMQ</h3>
+          <dl class="s-faits">
+            <dt>Durée</dt><dd>Environ 1 min 08</dd>
+            <dt>Livraison</dt><dd>Début juin 2027, pour le congrès du 16 juin</dd>
+          </dl>
+          <ul class="s-liste">
+            <li>Motion design 2D avec personnages, dans un style dynamique.</li>
+            <li>La musique et la voix hors champ existantes sont réutilisées.</li>
+            <li>Le visuel se rapproche des couleurs de votre site&#8239;: le bleu, le vert, et le beige au besoin.</li>
+          </ul>
+          <div class="s-prix"><span>Prix de la vidéo</span><b>4&#8239;000&#8239;$</b></div>
+        </article>
+      </div>
+
+      <div class="s-forfait">
+        <div>
+          <span class="s-k">Recommandé</span>
+          <h3>Le forfait, <em>les deux vidéos ensemble</em></h3>
+          <p>En faisant les deux vidéos dans le même projet, l'identité visuelle est conçue une seule fois et sert aux deux. C'est ce qui règle le problème des «&#8239;deux entreprises différentes&#8239;», et c'est ce qui permet le rabais.</p>
+        </div>
+        <div class="s-calcul">
+          <div><span>Capsule du congrès</span><span>1&#8239;250&#8239;$</span></div>
+          <div><span>Vidéo des services</span><span>4&#8239;000&#8239;$</span></div>
+          <div><span>Rabais du forfait</span><span>&minus;&#8239;500&#8239;$</span></div>
+          <div class="s-total"><span>Prix du forfait</span><b>4&#8239;750&#8239;$</b></div>
+        </div>
+      </div>
+      <p class="s-taxes">Les prix sont en dollars canadiens, avant taxes. Avec la TPS (237,50&#8239;$) et la TVQ (473,81&#8239;$), le forfait revient à 5&#8239;461,31&#8239;$.</p>
+    </section>
+
+    <section class="s-sec">
+      <h2>Ce que le prix <em>couvre</em></h2>
+      <p>Comme les fichiers sources n'existent plus, rien ne peut être récupéré des vidéos actuelles, sauf la musique et la voix de la vidéo des services. Le prix de chaque vidéo couvre donc tout le travail, du premier croquis au fichier final.</p>
+      <div class="s-couvre" style="margin-top:14px">
+        <div><b>La direction artistique</b>Les couleurs, les polices et le style d'illustration, à partir de votre matériel et des couleurs de votre site.</div>
+        <div><b>Le dessin</b>Les éléments graphiques de chaque scène et, pour la vidéo des services, les personnages.</div>
+        <div><b>L'animation</b>La mise en mouvement de chaque scène et les transitions de l'une à l'autre.</div>
+        <div><b>Le son</b>Le montage de l'animation sur la musique et la voix existantes de la vidéo des services.</div>
+        <div><b>Les révisions</b>Deux rondes de révisions par vidéo.</div>
+        <div><b>La livraison</b>Les fichiers finaux de chaque vidéo et les fichiers sources.</div>
+      </div>
+      <p class="s-note"><b>Pourquoi cet écart entre les deux prix&#8239;?</b> La vidéo des services dure plus de quatre fois la capsule, et elle demande des personnages à dessiner et à animer. La capsule est courte et reprend vos couleurs actuelles. <b>Pourquoi un rabais de 500&#8239;$&#8239;?</b> Avec le forfait, le travail d'identité visuelle n'est fait qu'une fois pour les deux vidéos.</p>
+    </section>
+
+    <section class="s-sec">
+      <h2>Inclus, <em>sans frais de plus</em></h2>
+      <div class="s-inclus">
+        <div><b>Deux rondes de révisions</b>Pour chacune des deux vidéos.</div>
+        <div><b>Le nouveau logo</b>Le logo temporaire est remplacé par le nouveau logo de l'ADMQ quand il sera prêt.</div>
+        <div><b>Les fichiers sources</b>Remis à la fin du projet, pour ne plus avoir à repartir de zéro.</div>
+      </div>
+    </section>
+
+    <section class="s-sec">
+      <h2>Le <em>calendrier</em></h2>
+      <ol class="s-dates">
+        <li><time datetime="2026-12-18">Vers le 18 décembre 2026</time><b>Votre matériel</b>Les textes définitifs, les codes de couleur, les polices et le logo temporaire.</li>
+        <li><time datetime="2027-01">Début janvier 2027</time><b>La capsule du congrès</b>Livraison de la capsule d'invitation.</li>
+        <li><time datetime="2027-06">Début juin 2027</time><b>La vidéo des services</b>Livraison de la vidéo de présentation.</li>
+        <li><time datetime="2027-06-16">16 juin 2027</time><b>Le congrès</b>Sortie de la vidéo des services.</li>
+      </ol>
+      <p style="margin-top:20px">L'échéance de janvier tient si le matériel arrive vers le 18 décembre.</p>
+    </section>
+
+    <div class="s-duo">
+      <div class="s-sec">
+        <h2>Les <em>conditions</em></h2>
+        <ul class="s-liste">
+          <li>Un dépôt de 50&#8239;% à la signature, soit 2&#8239;375&#8239;$ plus taxes pour le forfait.</li>
+          <li>Le solde à la livraison.</li>
+          <li>La TPS et la TVQ s'ajoutent aux prix.</li>
+          <li>La soumission est valide 30 jours.</li>
+          <li>Le matériel de l'ADMQ est requis vers le 18 décembre 2026 pour respecter l'échéance de janvier.</li>
+        </ul>
+      </div>
+      <div class="s-sec">
+        <h2>À confirmer <em>de votre côté</em></h2>
+        <ul class="s-liste">
+          <li>Les dates exactes à afficher dans la capsule du congrès.</li>
+          <li>Que l'audio existant est réutilisé tel quel pour la vidéo des services.</li>
+          <li>Les formats et les lieux de diffusion&#8239;: les réseaux sociaux, l'écran au congrès.</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="s-suite">
+      <h2>La <em>suite</em></h2>
+      <p>Si la proposition vous convient, répondez-moi par courriel en m'indiquant votre choix&#8239;: le forfait, ou une seule des deux vidéos. Je vous envoie ensuite l'entente à signer et la facture du dépôt.</p>
+      <div class="s-actions">
+        <a class="s-btn" href="mailto:info@guillaumerouthier.ca?subject=Soumission%20ADMQ%20%3A%20motion%20design">Répondre par courriel</a>
+        <a class="s-btn s-btn--clair" href="Soumission-ADMQ-S20261209.pdf" download>Télécharger la soumission (PDF)</a>
+      </div>
+      <p class="s-coord">Une question&#8239;? <a href="mailto:info@guillaumerouthier.ca">info@guillaumerouthier.ca</a> ou 438 499-9314.</p>
+    </section>
+  </main>
+
+  <script>
+    // les références jouent seulement quand elles sont à l'écran
+    (function () {
+      var vids = document.querySelectorAll('.s-refs video');
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { vids.forEach(function (v) { v.controls = true; }); return; }
+      if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.play().catch(function () {}); }); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); });
+      }, { threshold: 0.25 });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
+</body>
+</html>
