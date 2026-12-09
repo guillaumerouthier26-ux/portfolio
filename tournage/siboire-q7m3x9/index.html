@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Shot list · Siboire Saint-Vallier · 9 décembre</title>
+  <!-- Page privée : hors des moteurs de recherche, accessible seulement par son lien -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#faf6f1">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#faf6f1; --ink:#141414; --gris:#5c5c5c; --trait:rgba(0,0,0,.12); --accent:#7d6a4f; --accent-pale:#f1ebe0;
+      --font:'Montserrat',system-ui,-apple-system,sans-serif; --font-titre:'Lora',Georgia,serif;
+      --mx:clamp(18px,5vw,80px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--cream);scroll-padding-top:70px}
+    body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:calc(env(safe-area-inset-bottom) + 80px)}
+    button{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+    .top{position:sticky;top:0;z-index:5;background:rgba(250,246,241,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--trait);padding:12px var(--mx) 0}
+    .top__ligne{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .nom{font-size:15px;font-weight:600;letter-spacing:-.01em}
+    .compte{font-size:12px;font-weight:600;color:var(--gris);font-variant-numeric:tabular-nums}
+    .barre{height:3px;background:var(--trait);border-radius:3px;margin:10px 0 0;overflow:hidden}
+    .barre i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+    .nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{flex:none;font-size:12px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--accent-pale);padding:7px 12px;border-radius:99px}
+
+    .page{max-width:calc(760px + 2 * var(--mx));padding:0 var(--mx);margin:0 auto}
+    .intro{padding:clamp(28px,6vw,70px) 0 8px}
+    .k{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-bottom:12px}
+    h1{font-family:var(--font-titre);font-weight:500;font-size:clamp(34px,6vw,60px);line-height:1.04;letter-spacing:-.01em}
+    h1 em{font-style:italic;color:var(--accent)}
+    .lead{margin-top:16px;font-size:16px;color:#3a3a3a;max-width:58ch}
+
+    section{padding-top:38px}
+    h2{font-family:var(--font-titre);font-weight:500;font-size:clamp(26px,4vw,34px);line-height:1.1;margin-bottom:12px}
+    p{font-size:16px;color:#2a2a2a;margin-bottom:10px;max-width:62ch}
+    p b{font-weight:600;color:var(--ink)}
+    .note{font-size:14px;color:var(--gris)}
+    ul.puces,ol.etapes{padding-left:1.2em;margin-bottom:10px}
+    ul.puces li,ol.etapes li{font-size:16px;margin-bottom:6px;padding-left:2px}
+    ol.etapes li::marker{font-weight:600;color:var(--accent)}
+
+    .cases{list-style:none;border-top:1px solid var(--trait);margin-bottom:10px}
+    .cases li{border-bottom:1px solid var(--trait)}
+    .cases label{display:flex;gap:14px;align-items:flex-start;padding:14px 2px;cursor:pointer;font-size:16px;-webkit-tap-highlight-color:transparent}
+    .cases input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin-top:1px;border:1.5px solid var(--ink);border-radius:7px;display:grid;place-content:center;background:#fff;cursor:pointer}
+    .cases input::after{content:"";width:12px;height:7px;border:solid var(--cream);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+    .cases input:checked{background:var(--ink)}
+    .cases input:checked::after{opacity:1}
+    .cases input:checked + span{color:var(--gris);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.35)}
+    .etoile{color:var(--accent);font-weight:700}
+
+    table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:16px}
+    th,td{text-align:left;padding:11px 2px;border-bottom:1px solid var(--trait)}
+    th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:600}
+    td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+    tfoot td{font-weight:600;border-bottom:none}
+
+    .pied{margin-top:44px;padding-top:20px;border-top:1px solid var(--trait);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+    .pied p{font-size:13px;color:var(--gris);margin:0}
+    .pied a{color:inherit}
+    .remise{border:1px solid var(--trait);background:transparent;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__ligne">
+    <span class="nom">Siboire Saint-Vallier</span>
+    <span class="compte" id="compte">0 / 0</span>
+  </div>
+  <div class="barre"><i id="barre"></i></div>
+  <nav class="nav" aria-label="Sections">
+    <a href="#regles">Règles</a>
+    <a href="#avant">Avant</a>
+    <a href="#deroulement">Horaire</a>
+    <a href="#exterieur">Extérieur</a>
+    <a href="#interieur">Intérieur</a>
+    <a href="#bieres">Bières</a>
+    <a href="#bouffe">Bouffe</a>
+    <a href="#campagne">Campagne</a>
+    <a href="#direction">Direction</a>
+    <a href="#repartition">50 photos</a>
+    <a href="#apres">Après</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="intro">
+    <p class="k">Shot list · mercredi 9 décembre 2026</p>
+    <h1>Siboire <em>Saint-Vallier</em></h1>
+    <p class="lead">Une ligne directrice par élément : le but, quoi capter, à quoi penser. Les angles, tu les choisis sur place.</p>
+  </div>
+
+  <section id="regles">
+    <h2>Les règles</h2>
+    <ul class="puces">
+      <li>50 photos (minimum 40), en vertical et en horizontal.</li>
+      <li>Banque photo : Saint-Vallier peut se voir. Campagne Discipline : rien qui identifie Saint-Vallier.</li>
+      <li>Discipline = une bière comme les autres : avec et sans alcool dans la même scène, canette visible, pas de cliché de résolution.</li>
+      <li>Visages nets : ton cast seulement, autorisations signées. Les clients restent flous ou de dos.</li>
+      <li>Pas de table couverte de verres vides.</li>
+    </ul>
+  </section>
+
+  <section id="avant">
+    <h2>Avant de partir</h2>
+    <ul class="cases">
+      <li><label><input type="checkbox" data-id="av1"><span>Texter le cast : manteaux, tuques, foulards unis (l'hiver sans neige)</span></label></li>
+      <li><label><input type="checkbox" data-id="av2"><span>Autorisations, jeu de cartes neutre, gel CTO, trépied</span></label></li>
+      <li><label><input type="checkbox" data-id="av3"><span>Avec Sébastien : enseigne allumée avant 16 h, plats à shooter, section réservée, Discipline au frais</span></label></li>
+    </ul>
+  </section>
+
+  <section id="deroulement">
+    <h2>Déroulement</h2>
+    <ol class="etapes">
+      <li>S'il reste du jour : lunch de campagne près d'une fenêtre.</li>
+      <li>16 h à 16 h 35 : extérieur à l'heure bleue.</li>
+      <li>Avant 17 h : bières et plats, pendant que c'est calme.</li>
+      <li>5 à 7 : ambiance intérieure, puis campagne avec le cast.</li>
+      <li>En partant : vitrines de nuit.</li>
+    </ol>
+  </section>
+
+  <section id="exterieur">
+    <h2>Extérieur</h2>
+    <p>Banque photo seulement : ces plans montrent Saint-Vallier et n'iront jamais dans la campagne.</p>
+    <ul class="cases">
+      <li><label><input type="checkbox" data-id="ex1"><span><span class="etoile">★</span> Façade complète, enseigne allumée, à l'heure bleue (H et V)</span></label></li>
+      <li><label><input type="checkbox" data-id="ex2"><span><span class="etoile">★</span> L'enseigne en gros plan, lettrage allumé</span></label></li>
+      <li><label><input type="checkbox" data-id="ex3"><span>Façade en angle (3/4) pour montrer le volume du bâtiment</span></label></li>
+      <li><label><input type="checkbox" data-id="ex4"><span>L'entrée avec quelqu'un du cast qui entre, de dos ou de profil</span></label></li>
+      <li><label><input type="checkbox" data-id="ex5"><span>La rue Saint-Vallier en premier plan, le pub dans le cadre</span></label></li>
+      <li><label><input type="checkbox" data-id="ex6"><span>Pose longue au trépied : traînées de phares devant le pub</span></label></li>
+      <li><label><input type="checkbox" data-id="ex7"><span>Les vitrines de nuit : l'intérieur chaud, des silhouettes de clients</span></label></li>
+      <li><label><input type="checkbox" data-id="ex8"><span>Détails : porte, poignée, numéro civique, menu affiché dehors s'il y en a</span></label></li>
+    </ul>
+  </section>
+
+  <section id="interieur">
+    <h2>Intérieur</h2>
+    <p>Le pub ouvert avec des clients, pour la banque photo. Les clients restent flous ou de dos.</p>
+    <ul class="cases">
+      <li><label><input type="checkbox" data-id="in1"><span><span class="etoile">★</span> La salle pleine, vue large et en hauteur (debout sur une chaise ou depuis un niveau plus haut) (H)</span></label></li>
+      <li><label><input type="checkbox" data-id="in2"><span><span class="etoile">★</span> Le bar sur toute sa longueur, avec les tireuses</span></label></li>
+      <li><label><input type="checkbox" data-id="in3"><span>Les tireuses en gros plan (le pub a une vingtaine de lignes de fût)</span></label></li>
+      <li><label><input type="checkbox" data-id="in4"><span>Le tableau des bières, s'il y en a un</span></label></li>
+      <li><label><input type="checkbox" data-id="in5"><span>Chaque zone de la salle : banquettes, tables hautes, coin plus tranquille</span></label></li>
+      <li><label><input type="checkbox" data-id="in6"><span>La vue du barman : derrière le bar, vers la salle</span></label></li>
+      <li><label><input type="checkbox" data-id="in7"><span>Une grande table dressée pour un groupe (utile pour leurs forfaits 5 à 7 et soupers d'équipe)</span></label></li>
+      <li><label><input type="checkbox" data-id="in8"><span>La déco propre à Saint-Vallier : luminaires, murs, objets</span></label></li>
+      <li><label><input type="checkbox" data-id="in9"><span>Le staff en action : service au plateau, sourire au comptoir (avec leur accord)</span></label></li>
+    </ul>
+    <p class="note"><span class="etoile">★</span> = plan incontournable.</p>
+  </section>
+
+  <section id="bieres">
+    <h2>Bières</h2>
+    <p><b>But :</b> donner soif, et montrer la Discipline au même rang que les autres.</p>
+    <p><b>À capter :</b> le versage au bec, une palette de la plus pâle à la plus foncée, une pinte héros, la Discipline et la Discipline Framboise.</p>
+    <p><b>Pense à :</b> une pinte fraîche pour chaque plan héros, parce que la mousse tombe en 2 ou 3 minutes. Dans un verre, la Discipline se confond avec une IPA : garde la canette dans le cadre.</p>
+  </section>
+
+  <section id="bouffe">
+    <h2>Bouffe</h2>
+    <p><b>But :</b> faire saliver. C'est Sébastien qui choisit les plats sur place.</p>
+    <p><b>À capter :</b> chaque plat seul, une texture en gros plan, une main qui se sert, une table partagée avec plusieurs plats.</p>
+    <p><b>Pense à :</b> les plus populaires selon les avis Google sont le fish &amp; chips, les pogos maison, la poutine forestière et les cornichons frits.</p>
+  </section>
+
+  <section id="campagne">
+    <h2>Campagne Discipline</h2>
+    <p><b>But :</b> la Discipline se commande, se partage et se boit comme n'importe quelle bière Siboire.</p>
+    <p><b>Les 4 scènes du brief :</b></p>
+    <ul class="cases">
+      <li><label><input type="checkbox" data-id="ca1"><span>Partie de cartes entre amis</span></label></li>
+      <li><label><input type="checkbox" data-id="ca2"><span>5 à 7</span></label></li>
+      <li><label><input type="checkbox" data-id="ca3"><span>Lunch au pub</span></label></li>
+      <li><label><input type="checkbox" data-id="ca4"><span>Moments spontanés au bar</span></label></li>
+    </ul>
+    <p><b>Pense à :</b></p>
+    <ul class="puces">
+      <li>Un coin neutre et un cadre serré : rien de Saint-Vallier.</li>
+      <li>Change qui tient la Discipline d'une scène à l'autre. Personne n'a l'air d'être « celui qui boit pas ».</li>
+      <li>De l'espace vide pour un titre sur une partie des plans, en H et en V.</li>
+      <li>Une action pour le cast, pas une pose : qu'ils jouent aux cartes pour vrai, avec un enjeu.</li>
+    </ul>
+  </section>
+
+  <section id="direction">
+    <h2>Textures</h2>
+    <p>Mousse, condensation sur les canettes, bois du comptoir, métal des tireuses, panure, tricot des tuques. Ce sont des gros plans qui servent dans les carrousels.</p>
+  </section>
+  <section>
+    <h2>Couleur</h2>
+    <p>Garde le chaud du pub : en janvier, c'est ça qui vend le réconfort. Mets le gel CTO sur le flash pour matcher l'ambiance. La Framboise sert d'accent de couleur. Dehors, joue le bleu de l'heure bleue contre l'enseigne chaude.</p>
+  </section>
+  <section>
+    <h2>Éléments distinctifs</h2>
+    <p>Le logo là où il est naturel : verres, sous-verres, tabliers, canettes. Ce qui est propre à Saint-Vallier va dans la banque photo, jamais dans la campagne.</p>
+  </section>
+  <section>
+    <h2>Émotions</h2>
+    <p>Complicité, rire franc, réconfort, l'anticipation de la première gorgée. La personne qui boit une Discipline est au centre de la scène, pas à côté.</p>
+  </section>
+  <section>
+    <h2>Autres</h2>
+    <p>Des verticaux pensés pour les stories, des détails pour les carrousels, des coulisses de toi pour ton portfolio. Optionnel : quelques clips pour leur proposer des Reels ensuite.</p>
+  </section>
+
+  <section id="repartition">
+    <h2>Répartition des 50 photos</h2>
+    <p>Environ 30 photos pour la banque du pub et 20 pour la campagne.</p>
+    <table>
+      <thead><tr><th>Bloc</th><th>Photos visées</th></tr></thead>
+      <tbody>
+        <tr><td>Extérieur</td><td>6</td></tr>
+        <tr><td>Intérieur</td><td>10</td></tr>
+        <tr><td>Bières</td><td>8</td></tr>
+        <tr><td>Bouffe</td><td>6</td></tr>
+        <tr><td>Campagne Discipline</td><td>20</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td>50</td></tr></tfoot>
+    </table>
+  </section>
+
+  <section id="apres">
+    <h2>Après le shoot</h2>
+    <ul class="cases">
+      <li><label><input type="checkbox" data-id="ap1"><span>3 photos « teaser » à Rosalie demain matin, avant la galerie.</span></label></li>
+      <li><label><input type="checkbox" data-id="ap2"><span>Galerie classée par mandat et par format.</span></label></li>
+      <li><label><input type="checkbox" data-id="ap3"><span>Facture à la livraison : 1 250 $ plus taxes, payable en 15 jours.</span></label></li>
+    </ul>
+  </section>
+
+  <footer class="pied">
+    <p>Sources : <a href="/entente/siboire-p4x7m2/">entente signée</a>, courriels de Rosalie Parent, avis Google du pub.</p>
+    <button class="remise" id="remise" type="button">Tout décocher</button>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var CLE = 'shotlist-siboire-20261209';
+    var etat = {};
+    try { etat = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) {}
+    var cases = Array.prototype.slice.call(document.querySelectorAll('.cases input'));
+    var compte = document.getElementById('compte');
+    var barre = document.getElementById('barre');
+
+    function maj() {
+      var faits = cases.filter(function (c) { return c.checked; }).length;
+      compte.textContent = faits + ' / ' + cases.length;
+      barre.style.width = (cases.length ? faits / cases.length * 100 : 0) + '%';
+    }
+    function sauver() {
+      try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {}
+    }
+
+    cases.forEach(function (c) {
+      c.checked = !!etat[c.dataset.id];
+      c.addEventListener('change', function () {
+        etat[c.dataset.id] = c.checked;
+        sauver(); maj();
+      });
+    });
+    document.getElementById('remise').addEventListener('click', function () {
+      if (!confirm('Décocher toutes les cases ?')) return;
+      etat = {}; sauver();
+      cases.forEach(function (c) { c.checked = false; });
+      maj();
+    });
+    maj();
+  })();
+</script>
+</body>
+</html>
