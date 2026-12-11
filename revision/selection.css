@@ -1,0 +1,50 @@
+/* Galerie de sélection : petites vignettes, un clic pour choisir. S'ajoute à revision.css. */
+/* mosaïque façon Pinterest : colonnes, chaque photo garde ses proportions */
+.sel-grille{column-count:5;column-gap:clamp(10px,1.2vw,16px)}
+@media(max-width:1100px){.sel-grille{column-count:4}}
+@media(max-width:820px){.sel-grille{column-count:3}}
+@media(max-width:520px){.sel-grille{column-count:2}}
+.sel-carte{min-width:0;scroll-margin-top:24px;break-inside:avoid;margin-bottom:clamp(10px,1.2vw,16px)}
+.sel-media{position:relative;display:block;width:100%;border:0;padding:0;background:#e9e5dc;border-radius:12px;overflow:hidden;cursor:pointer;transition:box-shadow .15s ease}
+.sel-media img{width:100%;height:auto;transition:opacity .15s ease}
+.sel-media:hover img{opacity:.88}
+/* choisie : contour foncé et pastille cochée */
+.est-choisie .sel-media{box-shadow:0 0 0 3px var(--cream),0 0 0 6px var(--ink)}
+.sel-coche{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:rgba(20,20,20,.25);box-shadow:0 1px 4px rgba(0,0,0,.3);transition:background .15s ease}
+.est-choisie .sel-coche{background:var(--ink);border-color:var(--ink)}
+.est-choisie .sel-coche::after{content:"";position:absolute;left:8px;top:5px;width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.sel-ligne{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;min-height:36px}
+.sel-nom{font-size:12px;font-weight:600;color:#3a3a3a}
+.sel-agrandir{background:none;border:0;padding:8px 0;font-size:12px;font-weight:600;color:var(--gris);text-decoration:underline;text-underline-offset:3px}
+.sel-agrandir:hover{color:var(--ink)}
+.est-vue .sel-coche{display:none}
+.est-vue .sel-media{cursor:default}
+
+/* barre : compteur et jauge */
+#sel-jauge{display:block;width:min(220px,40vw);height:4px;margin-top:8px;border-radius:99px;background:var(--trait);overflow:hidden}
+#sel-jauge i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s ease}
+.sel-barre-actions{display:flex;gap:10px;align-items:center;flex:none}
+@media(max-width:620px){.rv-barre{flex-wrap:wrap}.sel-barre-actions{width:100%}.sel-barre-actions .rv-btn{flex:1;padding:0 14px}}
+
+/* résumé : vignettes des photos choisies */
+.sel-recap{list-style:none;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.sel-recap img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:6px;background:#e9e5dc}
+.sel-note{margin-top:16px}
+.sel-note textarea{width:100%;min-height:70px;border:1px solid rgba(0,0,0,.28);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px;resize:vertical}
+
+/* photo en grand */
+.sel-zoom{width:100vw;height:100dvh;background:#141414;color:#fff}
+.sel-zoom-in{position:relative;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.sel-zoom{margin:0;inset:0;overflow:hidden}
+/* la photo occupe l'espace entre le haut et la barre du bas, toujours entière (contain) */
+.sel-zoom-img{position:relative;min-height:0}
+.sel-zoom-img img{position:absolute;top:56px;bottom:12px;left:64px;width:calc(100% - 128px);height:calc(100% - 68px);object-fit:contain}
+@media(max-width:620px){.sel-zoom-img img{left:12px;width:calc(100% - 24px)}}
+.sel-zoom-bas{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 20px calc(18px + env(safe-area-inset-bottom))}
+.sel-zoom-bas .rv-btn{border-color:#fff;color:#fff}
+.sel-zoom-bas .rv-btn.est-principal{background:#fff;color:var(--ink)}
+.sel-rond{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(20,20,20,.5);color:#fff;font-size:22px;line-height:1}
+.sel-rond:hover{background:rgba(255,255,255,.15)}
+.sel-rond.g{left:10px;top:50%;transform:translateY(-50%)}
+.sel-rond.d{right:10px;top:50%;transform:translateY(-50%)}
+.sel-rond.x{right:12px;top:12px}

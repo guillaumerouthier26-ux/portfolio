@@ -17,7 +17,7 @@
   var WEB = { page: 1, section: 1 }; // éléments d'une maquette de site web
   D.medias.forEach(function (m, i) {
     m.i = i;
-    m.nom = m.type === 'option' ? (++nop, (m.k ? m.k + ' · ' : '') + (m.titre || 'Option ' + nop)) : m.type === 'video' ? 'Vidéo ' + (++nv) : m.type === 'page' ? (++npg, m.titre || 'Page ' + npg) : m.type === 'section' ? (++nsc, m.titre || 'Section ' + nsc) : (++np, m.titre || 'Photo ' + np);
+    m.nom = m.type === 'option' ? (++nop, (m.k ? m.k + ' · ' : '') + (m.titre || 'Option ' + nop)) : m.type === 'video' ? (++nv, m.titre || 'Vidéo ' + nv) : m.type === 'page' ? (++npg, m.titre || 'Page ' + npg) : m.type === 'section' ? (++nsc, m.titre || 'Section ' + nsc) : (++np, m.titre || 'Photo ' + np);
     m.vignette = m.type === 'photo' || m.type === 'option' ? m.src : m.affiche;
   });
   var photos = D.medias.filter(function (m) { return m.type === 'photo'; });
