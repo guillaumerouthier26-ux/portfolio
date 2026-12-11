@@ -17,6 +17,8 @@ node_modules
 *.psd
 *.ai
 *.zip
+# sauf les dossiers remis aux clients sur les pages de livraison
+!livraison/**/*.zip
 .DS_Store
 Thumbs.db
 desktop.ini
