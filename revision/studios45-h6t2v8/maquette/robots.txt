@@ -1,3 +1,0 @@
-# Maquette : pas encore ouverte aux moteurs de recherche.
-User-agent: *
-Disallow: /

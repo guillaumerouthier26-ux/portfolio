@@ -7,6 +7,8 @@
     { "source": "/design/:path*", "destination": "/", "permanent": true },
     { "source": "/photographie/ciao-totes.html", "destination": "/", "permanent": true },
     { "source": "/restos-cafes.html", "destination": "/", "permanent": true },
+    { "source": "/revision/studios45-h6t2v8", "destination": "/livraison/studios45-k7r4w2/", "permanent": false },
+    { "source": "/revision/studios45-h6t2v8/:path*", "destination": "/livraison/studios45-k7r4w2/", "permanent": false },
     { "source": "/photographie/remedy-kombucha.html", "destination": "/photographie/graffiti.html", "permanent": true },
     {
       "source": "/",
@@ -24,6 +26,10 @@
   "headers": [
     {
       "source": "/revision/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/livraison/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

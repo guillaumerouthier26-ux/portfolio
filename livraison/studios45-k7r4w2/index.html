@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Livraison · Studios 45 · Guillaume Routhier</title>
+  <!-- Page privée : hors des moteurs de recherche, accessible seulement par son lien -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#faf6f1; --ink:#141414; --texte:#3a3a3a; --gris:#5c5c5c; --trait:rgba(0,0,0,.12); --accent:#7d6a4f; --accent-pale:#f1ebe0;
+      --font:'Montserrat',system-ui,-apple-system,sans-serif; --font-titre:'Lora',Georgia,serif;
+      --mx:clamp(20px,5vw,80px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--cream);scroll-behavior:smooth}
+    body{font-family:var(--font);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:calc(env(safe-area-inset-bottom) + 80px)}
+    a{color:inherit}
+    :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    [hidden]{display:none !important}
+
+    /* en-tête, même écriture que le reste du site */
+    .s-top{padding:22px var(--mx);border-bottom:1px solid var(--trait);display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .s-nom{font-size:12pt;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+    .s-k{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+
+    .s-page{max-width:calc(1040px + 2 * var(--mx));padding:0 var(--mx)}
+    .s-intro{padding:clamp(40px,7vw,90px) 0 0}
+    .s-intro .s-k{margin-bottom:14px}
+    h1{font-family:var(--font-titre);font-weight:500;font-size:clamp(36px,6vw,68px);line-height:1.02;letter-spacing:-.01em;transform:scaleX(.9);transform-origin:left center}
+    h1 em,h2 em{font-style:italic;color:var(--accent)}
+    .s-lead{margin-top:20px;max-width:60ch;font-size:16px;color:var(--texte)}
+    .s-parties{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .s-parties div{padding:18px;border-radius:16px;background:var(--accent-pale);font-size:14px;color:var(--texte);overflow-wrap:anywhere}
+    .s-parties b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin:4px 0 2px}
+
+    .s-sec{padding-top:clamp(40px,6vw,72px)}
+    h2{font-family:var(--font-titre);font-weight:500;font-size:clamp(24px,3vw,32px);line-height:1.15;transform:scaleX(.9);transform-origin:left center;padding-bottom:12px;border-bottom:1px solid var(--trait);margin-bottom:20px}
+    .s-sec > p{font-size:15px;color:var(--texte);max-width:66ch}
+    .s-sec > p + p{margin-top:10px}
+    .s-liste{list-style:none;display:grid;gap:8px;font-size:15px;color:var(--texte)}
+    .s-liste li{padding-left:18px;position:relative}
+    .s-liste li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+    /* le constat */
+    .s-constat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);counter-reset:c}
+    .s-constat div{counter-increment:c;padding-top:14px;border-top:1px solid var(--trait);font-size:15px;color:var(--texte)}
+    .s-constat div::before{content:counter(c);display:block;font-family:var(--font-titre);font-size:22px;color:var(--accent);margin-bottom:4px}
+    .s-constat b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+
+    /* la direction visuelle : références en mouvement */
+    .s-refs{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px)}
+    .s-refs video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--accent-pale)}
+    .s-credit{margin-top:14px;font-size:13px;color:var(--gris);max-width:none !important}
+    .s-credit a{text-underline-offset:4px}
+
+    /* les deux vidéos */
+    .s-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .s-video{display:flex;flex-direction:column;padding:clamp(20px,2.6vw,30px);border:1px solid var(--trait);border-radius:18px;background:#fff}
+    .s-video h3{font-family:var(--font-titre);font-weight:500;font-size:clamp(22px,2.4vw,27px);line-height:1.15;margin:6px 0 16px;text-wrap:balance}
+    .s-faits{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:14px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--trait)}
+    .s-faits dt{color:var(--gris)}
+    .s-faits dd{font-weight:500}
+    .s-video .s-liste{font-size:14px;margin-bottom:22px}
+    .s-prix{margin-top:auto;padding-top:18px;border-top:1px solid var(--trait);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+    .s-prix span{font-size:13px;color:var(--gris)}
+    .s-prix b{font-family:var(--font-titre);font-weight:500;font-size:32px;line-height:1;white-space:nowrap}
+
+    /* le forfait */
+    .s-forfait{margin-top:16px;padding:clamp(24px,3.4vw,40px);border-radius:18px;background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+    .s-forfait .s-k{color:rgba(255,255,255,.66)}
+    .s-forfait h3{font-family:var(--font-titre);font-weight:500;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:8px 0 12px;text-wrap:balance}
+    .s-forfait h3 em{font-style:italic;color:#d9c7a8}
+    .s-forfait p{font-size:15px;color:rgba(255,255,255,.82);max-width:48ch}
+    .s-calcul{font-size:14px}
+    .s-calcul div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.82)}
+    .s-calcul div span:last-child{white-space:nowrap;font-weight:500}
+    .s-calcul .s-total{border:0;padding-top:16px;align-items:baseline;color:#fff}
+    .s-calcul .s-total span:first-child{font-weight:600}
+    .s-calcul .s-total b{font-family:var(--font-titre);font-weight:500;font-size:clamp(38px,4.4vw,52px);line-height:1;white-space:nowrap}
+    .s-taxes{margin-top:12px;font-size:13px;color:var(--gris)}
+
+    /* ce que le prix couvre */
+    .s-couvre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+    .s-couvre div{padding:16px 0;border-bottom:1px solid var(--trait);font-size:15px;color:var(--texte)}
+    .s-couvre b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+    .s-note{margin-top:22px;padding:20px 22px;border-radius:16px;background:var(--accent-pale);font-size:15px;color:var(--texte);max-width:none !important}
+    .s-note b{color:var(--ink);font-weight:600}
+
+    /* inclus */
+    .s-inclus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .s-inclus div{padding:18px;border:1px solid var(--trait);border-radius:16px;background:#fff;font-size:14px;color:var(--texte)}
+    .s-inclus b{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+
+    /* calendrier */
+    .s-dates{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+    .s-dates li{padding-top:14px;border-top:2px solid var(--ink);font-size:14px;color:var(--texte)}
+    .s-dates time{display:block;font-family:var(--font-titre);font-size:21px;line-height:1.2;color:var(--ink);margin-bottom:6px}
+    .s-dates b{display:block;font-weight:600;color:var(--ink)}
+
+    .s-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+    .s-duo h2{margin-bottom:16px}
+
+    /* la suite */
+    .s-suite{margin-top:clamp(40px,6vw,72px);padding:clamp(24px,3.4vw,40px);border-radius:18px;background:var(--accent-pale)}
+    .s-suite h2{border:0;padding:0;margin-bottom:8px}
+    .s-suite p{font-size:15px;color:var(--texte);max-width:60ch}
+    .s-actions{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+    .s-btn{min-height:52px;padding:0 28px;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none;display:inline-grid;place-items:center;text-align:center}
+    .s-btn:hover{background:#333}
+    .s-btn--clair{background:transparent;color:var(--ink)}
+    .s-btn--clair:hover{background:var(--ink);color:#fff}
+    .s-coord{margin-top:18px;font-size:14px;color:var(--gris)}
+    .s-coord a{text-underline-offset:4px}
+
+    @media(max-width:900px){
+      .s-dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .s-forfait{grid-template-columns:1fr;align-items:start}
+    }
+    @media(max-width:800px){
+      .s-parties{grid-template-columns:1fr}
+    }
+    @media(max-width:680px){
+      .s-parties,.s-constat,.s-videos,.s-couvre,.s-duo,.s-inclus{grid-template-columns:1fr}
+      .s-refs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .s-duo{gap:0}
+      .s-duo > div + div{padding-top:clamp(40px,6vw,72px)}
+    }
+    @media(max-width:440px){
+      .s-dates{grid-template-columns:1fr}
+    }
+    @media print{
+      .s-actions{display:none !important}
+      html,body{background:#fff}
+      body{padding:0}
+      .s-sec,.s-video,.s-forfait,.s-suite{break-inside:avoid}
+      .s-refs{display:none}
+      .s-forfait{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+      .s-forfait p,.s-calcul div,.s-forfait .s-k{color:var(--texte)}
+      .s-calcul div{border-color:var(--trait)}
+      .s-calcul .s-total{color:var(--ink)}
+      .s-forfait h3 em{color:var(--accent)}
+    }
+
+    /* livraison : téléchargements, fichiers, étapes */
+    code{font-family:ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;font-size:.92em;background:rgba(0,0,0,.06);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+    .s-forfait code{background:rgba(255,255,255,.14)}
+    .l-tel{margin-top:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .l-tel a{display:flex;flex-direction:column;gap:4px;padding:20px;border:1px solid var(--ink);border-radius:16px;text-decoration:none;font-size:14px;color:var(--texte);transition:background .2s ease,color .2s ease}
+    .l-tel a b{font-size:16px;font-weight:600;color:var(--ink)}
+    .l-tel a span{margin-top:auto;padding-top:14px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+    .l-tel a:first-child{background:var(--ink);color:rgba(255,255,255,.82);border-color:var(--ink)}
+    .l-tel a:first-child b,.l-tel a:first-child span{color:#fff}
+    .l-tel a:hover{background:var(--accent-pale)}
+    .l-tel a:first-child:hover{background:#333}
+    .l-etapes{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);counter-reset:e}
+    .l-etapes li{counter-increment:e;padding-top:14px;border-top:2px solid var(--ink);font-size:14px;color:var(--texte)}
+    .l-etapes li::before{content:counter(e);display:block;font-family:var(--font-titre);font-size:22px;color:var(--accent);margin-bottom:4px}
+    .l-etapes b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+    .s-couvre div p{margin-top:6px}
+    .s-forfait .s-btn{background:#fff;color:var(--ink);border-color:#fff;margin-top:22px}
+    .s-forfait .s-btn:hover{background:#e9e2d6}
+    @media(max-width:900px){.l-etapes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){.l-tel,.l-etapes{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="s-top">
+    <a class="s-nom" href="/">Guillaume Routhier</a>
+    <span class="s-k">Livraison</span>
+  </header>
+
+  <main class="s-page">
+    <section class="s-intro">
+      <p class="s-k">Livraison · 11 décembre 2026</p>
+      <h1>Votre site, <em>prêt à mettre en ligne.</em></h1>
+      <p class="s-lead">La refonte de studios45.com est terminée. Vous trouverez ici le site à consulter, le dossier complet pour le mettre en ligne et le faire vivre de votre côté, la facture, et l'explication de tout ce qui a été mis en place pour le référencement.</p>
+      <div class="s-parties">
+        <div><span class="s-k">Projet</span><b>Refonte de studios45.com</b>Une page d'accueil et sept fiches projet</div>
+        <div><span class="s-k">Livré à</span><b>Studios 45</b>Océane Colling et Lola Colpin</div>
+        <div><span class="s-k">Livré par</span><b>Guillaume Routhier</b>info@guillaumerouthier.ca</div>
+      </div>
+      <div class="l-tel">
+        <a href="apercu/" target="_blank" rel="noopener"><b>Voir le site</b>La version finale, telle qu'elle sera en ligne.<span>Ouvrir le site</span></a>
+        <a href="Studios45-site-web.zip" download><b>Le dossier du site</b>Le site prêt à publier, le code source et le mode d'emploi. Fichier zip, 40&#8239;Mo.<span>Télécharger le dossier</span></a>
+        <a href="Facture-Studios45-F20261211.pdf" download><b>La facture</b>Facture n° F20261211, en PDF.<span>Télécharger la facture</span></a>
+      </div>
+    </section>
+
+    <section class="s-sec">
+      <h2>Ce que contient <em>le dossier</em></h2>
+      <div class="s-inclus">
+        <div><b>Le site prêt à publier</b>Le dossier <code>site-pret-a-publier</code> : le site terminé, à déposer tel quel chez votre hébergeur. Aucune installation, aucune base de données.</div>
+        <div><b>Le code source</b>Le dossier <code>code-source</code> : les fichiers de travail, pour changer un texte, ajouter un projet ou faire évoluer le site plus tard.</div>
+        <div><b>Le mode d'emploi</b>Le fichier <code>LISEZ-MOI</code> : la mise en ligne pas à pas, où changer quoi, comment ajouter un projet et le détail du référencement.</div>
+      </div>
+    </section>
+
+    <section class="s-sec">
+      <h2>Mettre le site <em>en ligne</em></h2>
+      <ol class="l-etapes">
+        <li><b>Décompresser</b>Téléchargez le dossier du site et décompressez le fichier zip.</li>
+        <li><b>Déposer</b>Déposez le contenu de <code>site-pret-a-publier</code> à la racine de l'hébergement de studios45.com.</li>
+        <li><b>Vérifier</b>Ouvrez l'accueil, une fiche projet, puis <code>/robots.txt</code>, <code>/sitemap.xml</code> et <code>/llms.txt</code>.</li>
+        <li><b>Déclarer</b>Dans Google Search Console, ajoutez le site et soumettez le plan du site.</li>
+      </ol>
+      <p class="s-note"><b>Deux points à respecter.</b> Le site doit être à la racine du domaine, pas dans un sous-dossier. Et ses adresses sont écrites avec <code>https://www.studios45.com</code>&#8239;: si votre adresse officielle est différente, le mode d'emploi explique où la changer.</p>
+    </section>
+
+    <section class="s-sec">
+      <h2>Référencement&#8239;: <em>ce qui est en place</em></h2>
+      <p>Le site est préparé pour deux publics&#8239;: les moteurs de recherche comme Google, et les assistants IA comme ChatGPT, Claude, Gemini ou Perplexity. Dans les deux cas, le but est le même&#8239;: que le site soit facile à trouver, à lire et à citer correctement.</p>
+      <p>Tout est produit à partir d'une seule source, le fichier de contenu du site. Quand un texte, un projet ou une coordonnée change, le référencement suit tout seul.</p>
+      <div class="s-couvre" style="margin-top:22px">
+        <div><b>Les balises de chaque page</b>Chaque page a son propre titre et sa propre description, ceux qui s'affichent dans les résultats de recherche. Elle indique aussi son adresse officielle, pour éviter les doublons.
+          <p>Les balises de partage règlent le titre, le texte et la photo affichés quand un lien est envoyé par message ou publié sur les réseaux.</p></div>
+        <div><b>Les données structurées</b>Un bloc d'information invisible pour les visiteurs, écrit dans le format que lisent Google et les assistants IA (schema.org).
+          <p>Il décrit Studios 45 sans ambiguïté&#8239;: nom, description, année de fondation, cofondatrices, courriels, téléphones, réseaux, services, secteurs, France et Québec. Chaque fiche décrit son projet et les services rendus.</p></div>
+        <div><b>Le plan du site, <code>sitemap.xml</code></b>La liste de toutes les pages, avec leur date de mise à jour et la photo principale de chaque projet. Les moteurs s'en servent pour découvrir les pages sans en oublier.
+          <p>Il est produit par un fichier JavaScript du site&#8239;: un nouveau projet y apparaît automatiquement.</p></div>
+        <div><b>Le fichier <code>robots.txt</code></b>Le premier fichier que lisent les robots. Il ouvre le site à tous les moteurs et nomme un à un les robots des assistants IA, pour qu'aucune règle générale ne les bloque.
+          <p>Il leur donne aussi l'adresse du plan du site.</p></div>
+        <div><b>Le fichier <code>llms.txt</code></b>Un résumé du site en texte simple, pensé pour les assistants IA&#8239;: qui est Studios 45, ses services, ses secteurs, ses projets, ses réponses aux questions fréquentes et ses coordonnées.
+          <p>Un assistant y trouve les faits exacts sans avoir à interpréter la mise en page.</p></div>
+        <div><b>La section «&#8239;Bon à savoir&#8239;»</b>Sept questions formulées comme de vraies recherches, avec des réponses courtes qui se comprennent seules. Ce sont elles qu'un moteur ou un assistant peut citer telles quelles.
+          <p>Elles sont aussi balisées comme questions fréquentes dans les données structurées.</p></div>
+        <div><b>Une structure lisible</b>Un seul titre principal par page, des sections nommées, un texte alternatif sur la grande photo de chaque projet, et tout le contenu présent dans la page elle-même.
+          <p>Chaque projet a sa propre adresse, qu'on peut partager et que les moteurs peuvent indexer.</p></div>
+        <div><b>L'interrupteur d'indexation</b>Tant que le site était en préparation, il demandait aux moteurs de ne pas l'indexer. La version que vous recevez est ouverte.
+          <p>Le mode d'emploi explique comment refermer une version de test, pour qu'elle ne fasse jamais concurrence au vrai site.</p></div>
+      </div>
+      <p class="s-note"><b>Ce que le référencement ne fait pas.</b> Ce travail rend le site facile à trouver, à lire et à citer correctement. Il ne garantit ni une position dans Google ni une recommandation par un assistant IA&#8239;: personne ne peut le garantir. Les résultats se mesurent sur plusieurs semaines.</p>
+    </section>
+
+    <section class="s-sec">
+      <h2>Après la mise <em>en ligne</em></h2>
+      <ul class="s-liste">
+        <li>Soumettre <code>https://www.studios45.com/sitemap.xml</code> dans Google Search Console, puis dans Bing Webmaster Tools (Bing alimente plusieurs assistants IA).</li>
+        <li>Tester une page dans l'outil de test des résultats enrichis de Google, pour voir le balisage tel que Google le lit.</li>
+        <li>Si l'ancien site avait d'autres adresses de pages, les faire rediriger vers l'accueil par l'hébergeur.</li>
+        <li>Mettre l'adresse du site dans la bio de vos réseaux. La présence hors du site compte autant que le site lui-même.</li>
+      </ul>
+    </section>
+
+    <section class="s-sec">
+      <h2>La <em>facture</em></h2>
+      <div class="s-forfait" style="margin-top:0">
+        <div>
+          <span class="s-k">Facture n° F20261211 · 11 décembre 2026</span>
+          <h3>Site web&#8239;: <em>refonte de studios45.com</em></h3>
+          <p>Facturé à Studios45. Le détail complet est dans le PDF.</p>
+          <a class="s-btn" href="Facture-Studios45-F20261211.pdf" download>Télécharger la facture (PDF)</a>
+        </div>
+        <div class="s-calcul">
+          <div><span>Site web, refonte de studios45.com</span><span>1 500,00&#8239;$</span></div>
+          <div><span>TPS (5&#8239;%)</span><span>75,00&#8239;$</span></div>
+          <div><span>TVQ (9,975&#8239;%)</span><span>149,63&#8239;$</span></div>
+          <div class="s-total"><span>Total</span><b>1 724,63&#8239;$</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="s-suite">
+      <h2>Une question&#8239;?</h2>
+      <p>Pour la mise en ligne, une modification ou un détail du mode d'emploi, écrivez-moi. Merci pour votre confiance.</p>
+      <div class="s-actions">
+        <a class="s-btn" href="mailto:info@guillaumerouthier.ca?subject=Site%20Studios%2045">Écrire à Guillaume</a>
+        <a class="s-btn s-btn--clair" href="apercu/" target="_blank" rel="noopener">Revoir le site</a>
+      </div>
+      <p class="s-coord"><a href="mailto:info@guillaumerouthier.ca">info@guillaumerouthier.ca</a> · <a href="tel:+14384999314">438 499-9314</a></p>
+    </section>
+  </main>
+</body>
+</html>
